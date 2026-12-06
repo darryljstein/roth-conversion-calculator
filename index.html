@@ -394,6 +394,7 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
         <div class="client-bio-top">
           <div class="field"><label>Household / Report Name</label><input id="clientName" type="text" placeholder="Client or Household Name" /></div>
           <div class="field"><label>Filing Status</label><select id="filingStatus"><option value="MFJ">Married Filing Jointly</option><option value="Single">Single</option><option value="HOH">Head of Household</option></select></div>
+          <div class="field"><label for="projectionStartYear">First Projection Year</label><input id="projectionStartYear" type="number" value="2026" min="2026" max="2100" step="1" /><div class="mode-help">Use the calendar year modeled as Year 1.</div></div>
         </div>
 
         <div class="client-box-grid">
@@ -401,7 +402,8 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
             <h3 class="client-box-title" id="client1BoxTitle">Client 1</h3>
             <div class="inputs-grid">
               <div class="field"><label>Client 1 Name</label><input id="client1Name" type="text" placeholder="Client 1 Name" /></div>
-              <div class="field"><label>Client 1 Age</label><input id="hAge" type="number" value="65" min="40" max="95" /></div>
+              <div class="field"><label for="hBirthDate">Client 1 Date of Birth</label><input id="hBirthDate" type="date" /><div class="mode-help">Optional. Sets the age reached during Year 1 and the own IRA RMD start age.</div></div>
+              <div class="field"><label for="hAge">Client 1 Age in Year 1</label><input id="hAge" type="number" value="65" min="40" max="95" /><div class="mode-help" id="hRmdAgeHelp"></div></div>
               <div class="field"><label>Client 1 Medicare IRMAA Coverage Start Age</label><input id="hMedicarePartBStartAge" type="number" value="65" min="0" max="100" step="1" /><div class="mode-help">Use the age Part B or Part D begins. Enter 0 if neither is expected during the projection.</div></div>
               <div class="field"><label>Client 1 IRA</label><input id="hIra" type="number" value="2000000" step="1000" /></div>
               <div class="field"><label>Taxable Pension Annual</label><input id="pension" type="number" value="0" step="1000" /></div>
@@ -419,7 +421,8 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
             <h3 class="client-box-title" id="client2BoxTitle">Client 2</h3>
             <div class="inputs-grid">
               <div class="field spouse-field"><label>Client 2 Name</label><input id="client2Name" type="text" placeholder="Client 2 Name" /></div>
-              <div class="field spouse-field"><label>Client 2 Age</label><input id="wAge" type="number" value="62" min="40" max="95" /></div>
+              <div class="field spouse-field"><label for="wBirthDate">Client 2 Date of Birth</label><input id="wBirthDate" type="date" /><div class="mode-help">Optional. Sets the age reached during Year 1 and the own IRA RMD start age.</div></div>
+              <div class="field spouse-field"><label for="wAge">Client 2 Age in Year 1</label><input id="wAge" type="number" value="62" min="40" max="95" /><div class="mode-help" id="wRmdAgeHelp"></div></div>
               <div class="field spouse-field"><label>Client 2 Medicare IRMAA Coverage Start Age</label><input id="wMedicarePartBStartAge" type="number" value="65" min="0" max="100" step="1" /><div class="mode-help">Use the age Part B or Part D begins. Part A alone does not activate IRMAA.</div></div>
               <div class="field spouse-field"><label>Client 2 IRA</label><input id="wIra" type="number" value="2000000" step="1000" /></div>
               <div class="field spouse-field"><label>Client 2 SS Start Age</label><input id="wSSAge" type="number" value="64" min="62" max="75" step="0.1" /></div>
@@ -1077,7 +1080,7 @@ function refreshInheritedIraDistributionVisibility(){
 }
 function inheritedIraDistributionNote(account){
   if(!inheritedIraUsesStretch(account)) return `${account.title}: entered final distribution year ${account.finalYear}.`;
-  const divisor=Math.max(1,account.initialDivisor-Math.max(0,PROJECTION_BASE_TAX_YEAR-account.firstRmdYear));
+  const divisor=Math.max(1,account.initialDivisor-Math.max(0,projectionStartYear()-account.firstRmdYear));
   return `${account.title}: lifetime stretch, no forced final-year liquidation. First beneficiary RMD year ${account.firstRmdYear}; initial divisor ${account.initialDivisor.toFixed(1)}; projection-start divisor ${divisor.toFixed(1)}. Confirm the starting factor includes the 2022 table reset when applicable.`;
 }
 function getInheritedIraAccounts(){
@@ -1169,7 +1172,7 @@ function incomeGoalAssumptionText(){
     : `${incomeGoalSummaryText()}.`;
 }
 const DISCLAIMER = `The following calculations are made available as self-help tools for independent use. Thesauros Planning Group does not guarantee applicability to any individual circumstances. Thesauros Planning Group encourages you to seek personal guidance from qualified professionals regarding all personal finance issues. This analysis is based solely on the information you provide. The results presented by this calculator are hypothetical and for illustrative purposes, and do not represent the current or future performance of any specific financial product. No guarantees are made as to the accuracy of any projection. All financial products carry a degree of risk, and past performance is not a guarantee of future results. Generally, the greater the return, the greater the risk. This calculator does not reflect any possible taxes. It also does not reflect fees, expenses and charges that may be associated with a financial product holding the savings. Intellectual Property of Thesauros Planning Group: "Unauthorized duplication, distribution, or reproduction of this work in any form is strictly prohibited and will result in legal consequences".`;
-const ENGINE_VERSION = 'V77.1';
+const ENGINE_VERSION = 'V77.2';
 
 function handleClientTranscriptUpload(event){
   const file = event?.target?.files?.[0];
@@ -1295,6 +1298,60 @@ const TAX = {
   HOH:{ded:24150,irmaa1:109000,qd0:66200,qd20:579600,brackets:{10:17700,12:67450,22:105700,24:201750,32:256200,35:640600}}
 };
 const PROJECTION_BASE_TAX_YEAR = 2026;
+function projectionStartYear(){
+  const field = document.getElementById('projectionStartYear');
+  return field?.value && field.validity.valid ? Number(field.value) : PROJECTION_BASE_TAX_YEAR;
+}
+function projectionCalendarYear(year){
+  return projectionStartYear() + Math.max(0, Number(year || 1) - 1);
+}
+function clientBirthDate(ageId){
+  const field = document.getElementById(ageId === 'hAge' ? 'hBirthDate' : 'wBirthDate');
+  return field?.valueAsDate || null;
+}
+function clientRmdStartAge(ageId){
+  const birthDate = clientBirthDate(ageId);
+  const birthYear = birthDate?.getUTCFullYear() ?? (projectionStartYear() - Math.floor(num(ageId)));
+  if(birthDate && birthDate.getTime() < Date.UTC(1949, 6, 1)) return 70.5;
+  if(birthDate && birthYear <= 1950) return 72;
+  return birthYear >= 1960 ? 75 : 73;
+}
+function clientRmdAgeLabel(ageId){
+  const age = clientRmdStartAge(ageId);
+  const ageLabel = `Age ${age === 70.5 ? '70½' : age}`;
+  const birthDate = clientBirthDate(ageId);
+  if(!birthDate) return `${ageLabel} (estimated from entered age)`;
+  const firstRmdYear = birthDate.getUTCFullYear() + Math.floor(age)
+    + (age === 70.5 && birthDate.getUTCMonth() >= 6 ? 1 : 0);
+  return `${ageLabel} (${firstRmdYear})`;
+}
+function refreshClientProjectionAges(){
+  for(const [ageId, helpId] of [['hAge', 'hRmdAgeHelp'], ['wAge', 'wRmdAgeHelp']]){
+    const ageField = document.getElementById(ageId);
+    const birthDate = clientBirthDate(ageId);
+    ageField.readOnly = !!birthDate;
+    if(birthDate) ageField.value = projectionStartYear() - birthDate.getUTCFullYear();
+    document.getElementById(helpId).textContent = `Own IRA RMD begins at ${clientRmdAgeLabel(ageId).toLowerCase()}.`;
+  }
+}
+function clientProjectionInputErrors(){
+  const errors = [];
+  const yearField = document.getElementById('projectionStartYear');
+  if(!yearField.validity.valid) errors.push('Enter a first projection year between 2026 and 2100.');
+  const clients = [['hAge', 'hBirthDate', displayClient1Name()]];
+  if(document.getElementById('filingStatus').value === 'MFJ'){
+    clients.push(['wAge', 'wBirthDate', displayClient2Name()]);
+  }
+  for(const [ageId, birthId, name] of clients){
+    const field = document.getElementById(birthId);
+    const birthDate = clientBirthDate(ageId);
+    const age = birthDate ? projectionStartYear() - birthDate.getUTCFullYear() : 0;
+    if(!field.validity.valid || (birthDate && (age <= 0 || age > 120 || birthDate.getTime() > Date.now()))){
+      errors.push(`Check the date of birth for ${name}.`);
+    }
+  }
+  return errors;
+}
 function capFirst(s){return s ? s.charAt(0).toUpperCase()+s.slice(1) : '';}
 function survivorIncomeNeedReductionPct(){
   const selected = document.getElementById('survivorIncomeNeedReduction')?.value || '0';
@@ -1654,6 +1711,9 @@ function loadWidowPlannerScenario(){
   setFieldValue('clientName','Widow Retirement Scenario');
   setFieldValue('client1Name','Client');
   setFieldValue('filingStatus','Single');
+  setFieldValue('projectionStartYear',PROJECTION_BASE_TAX_YEAR);
+  setFieldValue('hBirthDate','');
+  setFieldValue('wBirthDate','');
   setFieldValue('hAge',64);
   setFieldValue('hIra',1000000);
   setFieldValue('wIra',0);
@@ -2155,6 +2215,7 @@ allIds.splice(allIds.indexOf('scenarioMode'), 0, 'incomeAssetSummaryTaxAge');
 allIds.splice(allIds.indexOf('hIra'), 0, 'hMedicarePartBStartAge', 'wMedicarePartBStartAge');
 allIds.push('phasedRothGrowthEnabled','postConversionRothGrowth');
 allIds.push('conversionTargetBracket','postConversionTargetBracket','conversionMethod','protectIraDuringConversion');
+allIds.push('projectionStartYear','hBirthDate','wBirthDate');
 for(let i=1;i<=10;i++) allIds.push(`manualConversion${i}`);
 for(let i=1;i<=5;i++) allIds.push(`clientGoal${i}Priority`,`clientGoal${i}Title`,`clientGoal${i}Importance`,`clientGoal${i}PlanResponse`,`clientGoal${i}ModeledResult`,`clientGoal${i}Include`);
 allIds.forEach(id => {
@@ -2173,19 +2234,10 @@ function planningHorizonAge(){
   return Math.max(70, Math.min(100, Math.floor(num('planningHorizonAge') || 95)));
 }
 
-function rmdStartAgeFromBirthYear(birthYear){
-  return birthYear >= 1960 ? 75 : 73;
-}
 function uniformLifetimeDivisor(age){
   const table={72:27.4,73:26.5,74:25.5,75:24.6,76:23.7,77:22.9,78:22.0,79:21.1,80:20.2,81:19.4,82:18.5,83:17.7,84:16.8,85:16.0,86:15.2,87:14.4,88:13.7,89:12.9,90:12.2,91:11.5,92:10.8,93:10.1,94:9.5,95:8.9,96:8.4,97:7.8,98:7.3,99:6.8,100:6.4,101:6.0,102:5.6,103:5.2,104:4.9,105:4.6,106:4.3,107:4.1,108:3.9,109:3.7,110:3.5,111:3.4,112:3.3,113:3.1,114:3.0,115:2.9,116:2.8,117:2.7,118:2.5,119:2.3,120:2.0};
   const wholeAge=Math.max(72,Math.min(120,Math.floor(Number(age)||72)));
   return table[wholeAge] || 2.0;
-}
-function estimatedBirthYearFromStartingAge(startAge){
-  return 2026 - Math.floor(startAge || 0);
-}
-function rmdStartAge(currentAge){
-  return rmdStartAgeFromBirthYear(estimatedBirthYearFromStartingAge(currentAge));
 }
 function medicarePartBEnrolleeCount(status,hAge,wAge,hPartBStartAge,wPartBStartAge){
   const hStart = Number(hPartBStartAge || 0);
@@ -2201,7 +2253,7 @@ function calcIRMAA(magi,status,hAge,wAge,year=1,hPartBStartAge=65,wPartBStartAge
 
   // IRMAA brackets inflate annually using the Tax Bracket Inflation field.
   // Default is 2.6% when the field is blank.
-  const factor = Math.pow(1 + taxBracketInflationRate(), Math.max(0, Number(year || 1) - 1));
+  const factor = Math.pow(1 + taxBracketInflationRate(), projectionCalendarYear(year) - PROJECTION_BASE_TAX_YEAR);
 
   if(status === 'MFJ'){
     const coveredShare = enrolleeCount / 2;
@@ -2221,7 +2273,7 @@ function calcIRMAA(magi,status,hAge,wAge,year=1,hPartBStartAge=65,wPartBStartAge
   return 9370.80;
 }
 function irmaaThresholdForMode(status, year=1, mode='avoid'){
-  const factor = Math.pow(1 + taxBracketInflationRate(), Math.max(0, Number(year || 1) - 1));
+  const factor = Math.pow(1 + taxBracketInflationRate(), projectionCalendarYear(year) - PROJECTION_BASE_TAX_YEAR);
   if(status === 'MFJ'){
     if(mode === 'limit1') return 274000 * factor;
     return 218000 * factor;
@@ -2287,14 +2339,14 @@ function enhancedSeniorDeduction(status, taxYear, seniorCount, magi){
 function getTaxConfig(status, year, hAge, wAge, magi=0){
   const base = TAX[status];
   const taxInflation = percent('taxInflation') || 0;
-  const factor = Math.pow(1 + taxInflation, Math.max(0, year - 1));
+  const taxYear = projectionCalendarYear(year);
+  const factor = Math.pow(1 + taxInflation, taxYear - PROJECTION_BASE_TAX_YEAR);
   const advisorSeniorDeduction = Math.max(0, num('seniorDeduction'));
   const seniorCount = status === 'MFJ'
     ? (Number(hAge) >= 65 ? 1 : 0) + (Number(wAge) >= 65 ? 1 : 0)
     : (Number(hAge) >= 65 ? 1 : 0);
   const regularSeniorPerPerson = status === 'MFJ' ? 1650 : 2050;
   const regularSeniorDeduction = regularSeniorPerPerson * factor * seniorCount;
-  const taxYear = PROJECTION_BASE_TAX_YEAR + Math.max(0, Number(year || 1) - 1);
   const enhancedDeduction = enhancedSeniorDeduction(status, taxYear, seniorCount, magi);
   const ded = (base.ded * factor) + regularSeniorDeduction + enhancedDeduction + (advisorSeniorDeduction * factor * seniorCount);
   return {
@@ -2700,8 +2752,8 @@ function buildScenario(useStrategy){
   const projectionStartHAge=hAge, projectionStartWAge=wAge;
   const enteredHusbandIra=num('hIra'), enteredWifeIra=(filingStart==='MFJ'?num('wIra'):0);
   const enteredIraTotal = enteredHusbandIra + enteredWifeIra;
-  let client1RmdStartAge = rmdStartAgeFromBirthYear(estimatedBirthYearFromStartingAge(hAge));
-  let client2RmdStartAge = filingStart==='MFJ' ? rmdStartAgeFromBirthYear(estimatedBirthYearFromStartingAge(wAge)) : 0;
+  let client1RmdStartAge = clientRmdStartAge('hAge');
+  const client2RmdStartAge = filingStart==='MFJ' ? clientRmdStartAge('wAge') : 0;
   let client1IraBalance = Math.max(0,enteredHusbandIra);
   let client2IraBalance = Math.max(0,enteredWifeIra);
   const masterMode = getStrategyMasterMode ? getStrategyMasterMode() : 'rothOnly';
@@ -2997,7 +3049,7 @@ function buildScenario(useStrategy){
       liquidTraditionalRmd+=amount;
       return amount;
     });
-    const calendarYear = PROJECTION_BASE_TAX_YEAR + year - 1;
+    const calendarYear = projectionCalendarYear(year);
     let inheritedIraRmd = 0;
     let inheritedRothDistribution = 0;
     let inheritedRothIncomeWithdrawal = 0;
@@ -3431,7 +3483,7 @@ function buildScenario(useStrategy){
     const horizonReached=hAge>=horizonAge || (currentStatus==='MFJ' && wAge>=horizonAge);
     if(year===1||year===5||year%5===0||ssYear||rmdYear||completionYear||horizonReached){
       milestones.push({
-        label: horizonReached?`Age ${horizonAge}`:(completionYear?'Conversion Complete':(ssYear?'SS Year':(rmdYear?'RMD Year':`Year ${year}`))),
+        label: horizonReached?`Age ${horizonAge}`:(completionYear?'Conversion Complete':(ssYear?'SS Year':(rmdYear?'Own IRA RMD Year':`Year ${year}`))),
         age: currentAgeDisplay,
         income: displayedIncome,
         conversion,
@@ -3700,6 +3752,7 @@ let latest=null;
 function calculate(){
   setupSpouseVisibility();
   refreshClientDisplay();
+  refreshClientProjectionAges();
   renderLogoPreview();
   const before=buildScenario(false), after=buildScenario(true); latest={before,after};
   const manualReview=document.getElementById('manualConversionReview');
@@ -4102,6 +4155,9 @@ function createLegacyBarChartDataUrl(beforeNet, afterNet){
 function reportColumnHasMoney(rowsData, fieldNames){
   return (Array.isArray(rowsData) ? rowsData : []).some(r => fieldNames.some(f => Math.abs(Number(r && r[f] || 0)) > 0.004));
 }
+function ownIraRmd(r){
+  return Math.max(0, Number(r.rmd || 0) - Number(r.inheritedIraRmd || 0));
+}
 function effectiveDeathWho(){
   const who = (document.getElementById('deathWho')?.value || '');
   const age = Math.floor(num('deathAge'));
@@ -4132,7 +4188,6 @@ function tableConfigFromDetails(details, mode='before'){
   const showSeparateTaxableRental = showRentalIncome && rowsData.some(r => Math.abs(Number(r.rentalIncome || 0) - Number(r.taxableRentalIncome || 0)) > 0.004);
   const showInvestmentIncome = rowsData.some(r => Math.abs(Number(r.investmentIncome || 0)) > 0.004);
   const rentalColumnTitle = `${String((rowsData.find(r=>r.rentalIncomeTitle)?.rentalIncomeTitle) || 'Rental Income')}\nCash Flow`;
-  const ownIraRmd = r => Math.max(0, Number(r.rmd || 0) - Number(r.inheritedIraRmd || 0));
   const showInheritedIraRmd = reportColumnHasMoney(rowsData, ['inheritedIraRmd']);
   const showOwnIraRmd = showInheritedIraRmd || rowsData.some(r => ownIraRmd(r) > 0.004);
   const rmdHeaders = [];
@@ -4385,8 +4440,7 @@ function buildMilestoneRowsFromDetails(details){
   // duplicate-row suppression.
   addRow('Year 5', r => r.year === 5);
 
-  // RMD year: first year with an actual required minimum distribution.
-  addRow('RMD Year', r => Math.abs(Number(r.rmd || 0)) > 0.004);
+  addRow('Own IRA RMD Year', r => ownIraRmd(r) + Number(r.annuityRmdCredit || 0) > 0.004);
 
   // Every 5 years through the selected horizon.
   rows.forEach(r=>{
@@ -4581,7 +4635,7 @@ function bindBusinessSaleBuckets(){
 }
 
 function validateReportInputs(){
-  const errors=[];
+  const errors=clientProjectionInputErrors();
   const mode=getStrategyMasterMode();
   const fiaEnabled=(document.getElementById('fiaEnabled')?.value||'no')==='yes';
   const c1Ira=Math.max(0,num('hIra'));
@@ -4621,7 +4675,7 @@ function generatePDF(){
   try{
   const validationErrors=validateReportInputs();
   if(validationErrors.length){ alert('Report cannot be generated until these input errors are corrected:\n\n- '+validationErrors.join('\n- ')); return; }
-  if(!latest) calculate();
+  calculate();
   if(!latest || !latest.before || !latest.after){ alert('Please complete the inputs before generating the report.'); return; }
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF('l','pt','letter');
@@ -4844,6 +4898,8 @@ function generatePDF(){
   let summaryRows = [
     ['Scenario', after.scenario || scenarioLabel()],
     ['Scenario Meaning', scenarioSummaryText()],
+    ['First Projection Year', String(projectionStartYear())],
+    ['Own IRA RMD Start Ages', `${displayClient1Name()}: ${clientRmdAgeLabel('hAge')}${document.getElementById('filingStatus').value === 'MFJ' ? `; ${displayClient2Name()}: ${clientRmdAgeLabel('wAge')}` : ''}`],
     ['Planning Horizon', `Age ${after.horizonAge || planningHorizonAge()}`],
     ['Recommended Strategy', 'Tax-efficient Roth conversion strategy with bracket-aware conversion controls'],
     ['Conversion Window', `Starts Year ${Math.max(1,Math.floor(num('startYear')||1))}; scheduled over ${activeConversionYearsDisplay()} years`],
@@ -5638,6 +5694,7 @@ function generatePDF(){
     if(details.some(r=>Number(r.stepUpEligibleBrokerage||0)>0)) writeDetailNote('* Roth + Brokerage Estate combines projected Roth assets with eligible NQ brokerage assets and reinvested brokerage cash, assuming a full basis adjustment at death at the planning horizon. Brokerage values overlap the separate NQ / Cash Assets column and must not be added again. This is a federal income-tax legacy illustration, not an estate-tax exemption; future earnings remain taxable. NQ annuity earnings and accounts marked taxable legacy are excluded. Confirm ownership and basis-adjustment eligibility.');
     if(details.some(r=>Number(r.annuityRmdCredit||0)>0)) writeDetailNote('* RMD Met by Annuity is already included in taxable annuity income. Own IRA RMD shows any additional required cash after linked annuity payments. Linked payments reduce the owner main IRA balance once; lifetime RMD totals include the credited portion. Contract-value growth is illustrative, not an insurer death-benefit projection.');
     if(reportColumnHasMoney(details, ['inheritedIraRmd'])) writeDetailNote('Own IRA RMD shows required cash withdrawals from the clients\' own IRAs. Inherited IRA RMD shows required distributions from inherited traditional IRAs, including any final payout required by the modeled deadline.');
+    if(projectionStartYear() !== PROJECTION_BASE_TAX_YEAR) writeDetailNote(`Year 1 is calendar year ${projectionStartYear()}. The model indexes federal tax and Medicare IRMAA thresholds from its ${PROJECTION_BASE_TAX_YEAR} tables using the entered inflation assumption.`);
     if(mode==='after' && linkedConvertedRothAnnuityEnabled()) writeDetailNote(rothAnnuityFundingAssumptionText());
     if(mode==='after' && after.rothAnnuityFundingMissingAtStart) writeDetailNote('Funding check: Roth annuity payments start before a converted Roth balance is available. Verify account funding and income start years.',[185,28,28],true);
     writeDetailNote('Gross Taxable Income shows taxable income sources before deductions. Federal Taxable After Deductions subtracts the modeled standard, age-65+, and other entered deductions and is the amount used to identify the marginal federal bracket.', [11,58,111], true);
@@ -5931,7 +5988,18 @@ function applyPlannerClientCase(clientCase){
   setInheritedIraAccountsFromSave(clientCase.inheritedIraAccounts);
   setProposedAnnuitiesFromSave(clientCase.proposedAnnuities);
   setPensionRowsFromSave(clientCase.pensions);
-  setBasicFieldValues({...clientCase.values, includeBrokerageEstateOnComparison: clientCase.values.includeBrokerageEstateOnComparison ?? false, incomeGoalAgeOwner: clientCase.values.incomeGoalAgeOwner || 'husband', bsExtraBucketsJson: clientCase.values.bsExtraBucketsJson || '[]', phasedRothGrowthEnabled: clientCase.values.phasedRothGrowthEnabled || 'no', postConversionRothGrowth: clientCase.values.postConversionRothGrowth ?? '12', fiaRothIncomeFunding: clientCase.values.fiaRothIncomeFunding || 'converted', existingAnnuity1IncludedInIra: clientCase.values.existingAnnuity1IncludedInIra || 'no', existingAnnuity2IncludedInIra: clientCase.values.existingAnnuity2IncludedInIra || 'no'});
+  setBasicFieldValues({
+    projectionStartYear: PROJECTION_BASE_TAX_YEAR, hBirthDate: '', wBirthDate: '',
+    ...clientCase.values,
+    includeBrokerageEstateOnComparison: clientCase.values.includeBrokerageEstateOnComparison ?? false,
+    incomeGoalAgeOwner: clientCase.values.incomeGoalAgeOwner || 'husband',
+    bsExtraBucketsJson: clientCase.values.bsExtraBucketsJson || '[]',
+    phasedRothGrowthEnabled: clientCase.values.phasedRothGrowthEnabled || 'no',
+    postConversionRothGrowth: clientCase.values.postConversionRothGrowth ?? '12',
+    fiaRothIncomeFunding: clientCase.values.fiaRothIncomeFunding || 'converted',
+    existingAnnuity1IncludedInIra: clientCase.values.existingAnnuity1IncludedInIra || 'no',
+    existingAnnuity2IncludedInIra: clientCase.values.existingAnnuity2IncludedInIra || 'no'
+  });
   renderBusinessSaleExtraBuckets();calculateBusinessSaleBuckets(true);
   // Brokerage-detail visibility is a report-only choice. Never restore it from
   // a saved/imported client case; require an intentional selection for each report.
