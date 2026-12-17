@@ -275,7 +275,44 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
   </div>
 
 
-  <div class="card" id="standaloneRothCalculator" style="border:2px solid #0b3a6f; margin-bottom:22px;">
+<style>
+body.nae .container>:not(#choose79):not(#nae79):not(.hero):not(script):not(style){display:none!important}
+body.nae .hero p,#nae79[hidden]{display:none!important}
+#choose79{border-left:5px solid #bc913d;margin-bottom:18px}
+#nae79 .nfields,#nMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}
+#nae79 h3{color:#123957;margin:20px 0 8px}
+#nae79 .card{margin-bottom:16px}
+#nMetrics div{padding:14px;background:#ecf5f4;color:#135149;border-radius:10px;font-size:13px}
+#nMetrics b{display:block;font-size:21px;margin-top:6px}
+#nae79 .scroll79{overflow:auto;max-height:520px}
+#nae79 table{width:max-content;min-width:100%;table-layout:auto;font-variant-numeric:tabular-nums}
+#nae79 th,#nae79 td{text-align:right;white-space:nowrap;padding:9px;font-size:12px}
+#nae79 th{position:sticky;top:0;background:#113954;color:white;z-index:2}
+#nae79 td:first-child{position:sticky;left:0;background:#eef3f8}
+#nae79 td:nth-child(6),#nae79 td:nth-child(10){color:#006742;font-weight:bold}
+#nae79 textarea{width:100%;padding:10px}
+@media print{
+@page naeReport{size:landscape;margin:10mm} body.nae{page:naeReport}
+body.nae .container>#choose79,body.nae .container>.hero,#nae79 .noPrint{display:none!important}
+body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;box-shadow:none;border:0}
+#nae79 .scroll79{overflow:visible;max-height:none}
+#nae79 table{width:100%}#nae79 td,#nae79 th{position:static;font-size:7pt;white-space:normal;padding:3px;color:black;background:white}
+#nae79 tr{break-inside:avoid}#nMetrics{grid-template-columns:repeat(4,1fr)}#nMetrics b{font-size:12pt}
+}
+</style>
+<div id="choose79" class="card"><div class="field"><label for="route79">V79 · Conversion strategy</label><select id="route79" onchange="calculate()"><option value="standard">Traditional Roth Conversion Strategy</option><option value="nae">NAE Conversion Strategy</option></select></div></div>
+<section hidden id="nae79">
+<div class="card noPrint"><h2 class="section-title">NAE Conversion Strategy</h2>
+<p class="small">Model one fully pre-tax IRA annuity for Client 1. Household details, projection dates and tax settings below are shared. Only the inputs shown here drive this illustration. Enter annual amounts in dollars.</p>
+<div class="nfields" id="nShared"></div>
+<h3>Lifetime income and Roth deposits</h3><div class="nfields"><div class="field"><label for="nValue">Opening IRA contract value</label><input id="nValue" type="number" min="0" max="1000000000000.0" step="any" required value="0"></div><div class="field"><label for="nCredit">Net contract growth %</label><input id="nCredit" type="number" min="-100" max="100" step="any" required value="0"></div><div class="field"><label for="nPay">Annual lifetime payment</label><input id="nPay" type="number" min="0" max="1000000000000.0" step="any" required value="0"></div><div class="field"><label for="nStart">First payment • plan year</label><input id="nStart" type="number" min="1" max="100" step="any" required value="1"></div><div class="field"><label for="nRaise">Payment increase %</label><input id="nRaise" type="number" min="0" max="100" step="any" required value="0"></div><div class="field"><label for="nShare">Eligible payment to Roth %</label><input id="nShare" type="number" min="0" max="100" step="any" required value="100"></div><div class="field"><label for="nRoth">Opening Roth balance</label><input id="nRoth" type="number" min="0" max="1000000000000.0" step="any" required value="0"></div><div class="field"><label for="nRate">Net Roth growth %</label><input id="nRate" type="number" min="-100" max="100" step="any" required value="6"></div></div>
+<div class="field"><label for="nEligible">Conversion eligibility</label><select id="nEligible"><option value="no">Unconfirmed • hold payments in cash</option><option value="yes">Assume eligible above RMD for illustration</option></select></div>
+<p class="small">Confirm rollover eligibility with the custodian. By default, payments after contract depletion and amounts above available value stay in cash. Enter carrier figures below to replace estimates.</p>
+<details><summary>Annual carrier figures and overrides</summary><p class="small">One line per year. Enter calendar year, gross payment, required distribution, maximum eligible dollars after RMD and closing contract value. Use plain numbers separated by commas. An override replaces that year’s assumptions. Unconfirmed eligibility still blocks deposits.</p><textarea id="nSchedule" rows="3" placeholder="2035, 75000, 32000, 43000, 800000"></textarea></details>
+<h3>Household cash flow and brokerage</h3><div class="nfields"><div class="field"><label for="nNq">Opening brokerage balance</label><input id="nNq" type="number" min="0" max="1000000000000.0" step="any" required value="0"></div><div class="field"><label for="nGrowth">After-tax brokerage growth %</label><input id="nGrowth" type="number" min="-100" max="100" step="any" required value="8.25"></div><div class="field"><label for="nOther">Other taxable cash per year</label><input id="nOther" type="number" min="0" max="1000000000000.0" step="any" required value="0"></div><div class="field"><label for="nSS">Social Security per year</label><input id="nSS" type="number" min="0" max="1000000000000.0" step="any" required value="0"></div><div class="field"><label for="nNeed">Annual spending target</label><input id="nNeed" type="number" min="0" max="1000000000000.0" step="any" required value="0"></div><div class="field"><label for="nInfl">Spending inflation %</label><input id="nInfl" type="number" min="0" max="100" step="any" required value="2.5"></div></div>
+<div class="btn-row"><button class="primary" onclick="calculate()">Run NAE analysis</button><button class="gold" onclick="if(run79())window.print()">Print / Save PDF</button><button class="primary" onclick="if(run79())download79()">Export NAE CSV</button></div>
+<div id="nSave"></div></div>
+<div class="card" id="nReport" aria-live="polite"></div></section>  <div class="card" id="standaloneRothCalculator" style="border:2px solid #0b3a6f; margin-bottom:22px;">
     <h2 class="section-title">Stand-Alone Roth Conversion Calculator</h2>
     <div class="small" style="margin-bottom:12px;">Quick calculator for a simple IRA-to-Roth conversion without FIA, premium finance, income rider, or hybrid planning inputs.</div>
     <div class="inputs-grid" style="grid-template-columns:repeat(4,minmax(160px,1fr));">
@@ -742,7 +779,9 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
               </div>
             </div>
           </div>
-          <div class="field"><label>Income Goal (Desired Annual Income)</label><input id="desiredIncome" type="number" value="150000" step="1000" /></div>
+          <div class="field"><label>Annual Net Spending Target • V79</label><input type="number" min="0" step="1000" value="0" id="netBudget78"><small>At income start age. Zero disables the budget comparison.</small></div>
+<div class="field"><label>Net Spending Inflation %</label><input type="number" min="0" step="0.1" value="2.5" id="budgetRise78"></div>
+<div class="field"><label>Gross Income Goal (drives withdrawals)</label><input id="desiredIncome" type="number" value="150000" step="1000" /></div>
           <div class="field"><label>Desired Income COLA %</label><input id="incomeCola" type="number" value="2.5" step="0.1" /></div>
           <div class="field"><label>Use Ages From for Income Goals</label><select id="incomeGoalAgeOwner"><option value="husband" selected>Client 1</option><option value="wife">Client 2</option></select><div class="mode-help">Income Start Age and all income tier ages refer to this client. Choose the client whose ages define your income schedule. Single-client cases use Client 1.</div></div>
           <div class="field"><label>Income Start Age</label><input id="incomeStartAge" type="number" value="65" min="40" max="95" step="1" /></div>
@@ -921,7 +960,23 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
         <div class="assumptions" id="estateExplain"></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="plan78" style="min-width:0;max-width:100%;overflow:hidden">
+<style>
+#plan78 .ledger{overflow:auto;max-height:470px}
+#plan78 table{width:max-content;min-width:100%;table-layout:auto;font-variant-numeric:tabular-nums}
+#plan78 td,#plan78 th{padding:10px;text-align:right;white-space:nowrap;font-size:12px}
+#plan78 th{position:sticky;top:0;background:#16354a;color:white}
+#plan78 td:first-child{position:sticky;left:0;background:#edf4f6;color:#143951;font-weight:bold}
+#plan78 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:14px 0}
+#plan78 .metrics div{background:#edf5f4;color:#16354a;padding:12px;border-radius:7px;font-size:12px}
+#plan78 strong{display:block;font-size:18px;margin-top:5px}
+</style>
+<h2 class="section-title">Income &amp; Portfolio Summary · V79</h2>
+<div class="btn-row"><button type="button" class="primary" onclick="budgetStrategy78=!budgetStrategy78;calculate()" id="swap78">Show baseline</button><button type="button" class="gold" onclick="calculate();export78()">Export income CSV</button></div>
+<div id="ledger78"></div>
+<p class="small">Net cash assumes regular federal tax and modeled IRMAA come from household cash. Gross cash already excludes RMD dollars used for conversion tax. Remaining conversion tax is funded separately. State taxes and other Medicare costs are excluded.</p>
+<p class="small">Set the annual net target in the income inputs. It starts at the first goal age and rises with net spending inflation, including through survivor years. This comparison does not change withdrawals or portfolio balances. The original projections still reinvest gross income above the gross goal and may overstate savings if taxes come from income.</p>
+</div><div class="card">
         <h2 class="section-title">Year-by-Year Tax Flow Preview</h2>
         <div class="small">This preview shows the first 15 years from the strategy scenario. A qualified existing Roth may be designated to fund income gaps beginning at the entered age, either before or after planned IRA withdrawals. Newly converted Roth dollars retain their separate modeled availability. Desired income fills only the remaining gap.</div>
         <table id="detailPreviewTable"><thead></thead><tbody></tbody></table>
@@ -1172,7 +1227,7 @@ function incomeGoalAssumptionText(){
     : `${incomeGoalSummaryText()}.`;
 }
 const DISCLAIMER = `The following calculations are made available as self-help tools for independent use. Thesauros Planning Group does not guarantee applicability to any individual circumstances. Thesauros Planning Group encourages you to seek personal guidance from qualified professionals regarding all personal finance issues. This analysis is based solely on the information you provide. The results presented by this calculator are hypothetical and for illustrative purposes, and do not represent the current or future performance of any specific financial product. No guarantees are made as to the accuracy of any projection. All financial products carry a degree of risk, and past performance is not a guarantee of future results. Generally, the greater the return, the greater the risk. This calculator does not reflect any possible taxes. It also does not reflect fees, expenses and charges that may be associated with a financial product holding the savings. Intellectual Property of Thesauros Planning Group: "Unauthorized duplication, distribution, or reproduction of this work in any form is strictly prohibited and will result in legal consequences".`;
-const ENGINE_VERSION = 'V77.2';
+const ENGINE_VERSION = 'V79.0';
 
 function handleClientTranscriptUpload(event){
   const file = event?.target?.files?.[0];
@@ -2204,7 +2259,7 @@ function safeCalculate(){
   }
 }
 
-const allIds = ['strategyMasterMode','desiredIncome','incomeCola','incomeStartAge','planningHorizonAge','scenarioMode','filingStatus','deathWho','deathAge','includeTaxFundingComparison','includeLegacyValueComparison','includeTaxRatesOnComparison','includeIRMAAOnComparison','includeBrokerageEstateOnComparison','includeBrokerageDetailColumns','targetBracket','taxInflation','seniorDeduction','bonusPct','premium','client1LifetimeIncomeIraFunding','client2LifetimeIncomeIraFunding','startYear','conversionYears','conversionCompletionMode','hAge','wAge','hIra','wIra','plannedIraWithdrawal','plannedIraEndAge','plannedNqWithdrawal','plannedNqStartAge','plannedNqEndAge','nqAccountValue','nqCostBasis','nqGrowthRate','nqTaxTreatment','nqCustomTaxablePct','alimonyDeduction','alimonyEndAge','cola','hSSAge','hSS','hSSTiming','hSSStartMonth','wSSAge','wSS','wSSTiming','wSSStartMonth','hCurrentIncome','hTaxableIncome','hIncomeEndAge','wCurrentIncome','wTaxableIncome','wIncomeEndAge','rentalIncomeEnabled','rentalIncomeTitle','rentalGrossIncome','rentalTaxableIncome','rentalStartAge','rentalEndAge','rentalIncomeCola','rentalIncomeOwner','rentalIncomeSurvivorPct','investmentInterestIncome','investmentOrdinaryDividends','investmentQualifiedDividends','investmentIncomeStartAge','investmentIncomeEndAge','investmentIncomeGrowth','growth','outsideAssets','desiredIncome','clientName','client1Name','client2Name','applySpousal','hFRAAge','hPIA','wPIA','wOwnSSCurrent','spousalFactor','feePct','feeType','fiaEnabled','fiaRothIncomeFunding','fiaTitle','fiaInitialIncomePayment','fiaInitialPaymentDays','fiaAnnualIncome','fiaJointIncomeStartMonth','fiaStartYear','fiaCola','fiaOwner','fiaSurvivorPct','fiaSurvivorCustom','fiaDeathBenefitHorizon','fiaProjectedResidualHorizon','widowSwitchEnabled','widowSSAnnual','widowSSStartAge','ownSSAnnualAtSwitch','ownSSSwitchAge','iraPctScheduleEnabled','iraBridgePct','iraBridgeStartAge','iraBridgeEndAge','iraPostPct','iraPostStartAge','existingAnnuityCompareEnabled','existingAnnuityTaxablePct','existingAnnuity1Title','existingAnnuity1Value','existingAnnuity1Income','existingAnnuity1StartAge','existingAnnuity2Title','existingAnnuity2Value','existingAnnuity2Income','existingAnnuity2StartAge','existingAnnuity1Owner','existingAnnuity1Payout','existingAnnuity1IncludedInIra','existingAnnuity2IncludedInIra','existingAnnuity2Owner','existingAnnuity2Payout','irmaaOptimizationMode','irmaaMaxConversionYears','irmaaSafetyBuffer','irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'];
+const allIds = ['netBudget78','budgetRise78','strategyMasterMode','desiredIncome','incomeCola','incomeStartAge','planningHorizonAge','scenarioMode','filingStatus','deathWho','deathAge','includeTaxFundingComparison','includeLegacyValueComparison','includeTaxRatesOnComparison','includeIRMAAOnComparison','includeBrokerageEstateOnComparison','includeBrokerageDetailColumns','targetBracket','taxInflation','seniorDeduction','bonusPct','premium','client1LifetimeIncomeIraFunding','client2LifetimeIncomeIraFunding','startYear','conversionYears','conversionCompletionMode','hAge','wAge','hIra','wIra','plannedIraWithdrawal','plannedIraEndAge','plannedNqWithdrawal','plannedNqStartAge','plannedNqEndAge','nqAccountValue','nqCostBasis','nqGrowthRate','nqTaxTreatment','nqCustomTaxablePct','alimonyDeduction','alimonyEndAge','cola','hSSAge','hSS','hSSTiming','hSSStartMonth','wSSAge','wSS','wSSTiming','wSSStartMonth','hCurrentIncome','hTaxableIncome','hIncomeEndAge','wCurrentIncome','wTaxableIncome','wIncomeEndAge','rentalIncomeEnabled','rentalIncomeTitle','rentalGrossIncome','rentalTaxableIncome','rentalStartAge','rentalEndAge','rentalIncomeCola','rentalIncomeOwner','rentalIncomeSurvivorPct','investmentInterestIncome','investmentOrdinaryDividends','investmentQualifiedDividends','investmentIncomeStartAge','investmentIncomeEndAge','investmentIncomeGrowth','growth','outsideAssets','desiredIncome','clientName','client1Name','client2Name','applySpousal','hFRAAge','hPIA','wPIA','wOwnSSCurrent','spousalFactor','feePct','feeType','fiaEnabled','fiaRothIncomeFunding','fiaTitle','fiaInitialIncomePayment','fiaInitialPaymentDays','fiaAnnualIncome','fiaJointIncomeStartMonth','fiaStartYear','fiaCola','fiaOwner','fiaSurvivorPct','fiaSurvivorCustom','fiaDeathBenefitHorizon','fiaProjectedResidualHorizon','widowSwitchEnabled','widowSSAnnual','widowSSStartAge','ownSSAnnualAtSwitch','ownSSSwitchAge','iraPctScheduleEnabled','iraBridgePct','iraBridgeStartAge','iraBridgeEndAge','iraPostPct','iraPostStartAge','existingAnnuityCompareEnabled','existingAnnuityTaxablePct','existingAnnuity1Title','existingAnnuity1Value','existingAnnuity1Income','existingAnnuity1StartAge','existingAnnuity2Title','existingAnnuity2Value','existingAnnuity2Income','existingAnnuity2StartAge','existingAnnuity1Owner','existingAnnuity1Payout','existingAnnuity1IncludedInIra','existingAnnuity2IncludedInIra','existingAnnuity2Owner','existingAnnuity2Payout','irmaaOptimizationMode','irmaaMaxConversionYears','irmaaSafetyBuffer','irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'];
 allIds.splice(allIds.indexOf('planningHorizonAge'), 0,
   'tieredIncomeEnabled','incomeGoalAgeOwner',
   'incomeTier1StartAge','incomeTier1EndAge','incomeTier1Amount','incomeTier1ColaEnabled','incomeTier1Cola',
@@ -3501,6 +3556,8 @@ function buildScenario(useStrategy){
       age: currentAgeDisplay,
       income: displayedIncome,
       grossIncome: displayedIncome,
+      budgetAge78: incomeGoalTimelineAge,
+      cashTax78: baseTax,
       incomeGoal: desiredIncome,
       unreducedIncomeGoal: Math.max(unreducedRetirementIncomeGoal, bridgeIncomeGoal),
       survivorIncomeNeedReductionPct: deathApplied ? survivorIncomeNeedReductionPct() : 0,
@@ -3749,7 +3806,109 @@ function renderDetailPreview(after){
 
 
 let latest=null;
+
+var budgetStrategy78=true, csv78;
+function render78(before,after){
+ const start=formalIncomeGoalStartAge(),goal=Math.max(0,num('netBudget78')||0),rise=Math.max(0,num('budgetRise78')||0)/100;
+ const money=n=>Math.round(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+ const head=['Year','Age','Gross cash','Regular federal tax','IRMAA','Annual net','Monthly net','Net target','Surplus / gap','Funded %','Social Security','Pension','Annuity income','Roth withdrawals','Taxable after deductions','Federal tax incl. conversion','Conversion tax','IRA','Roth','Primary NQ + brokerage','Other NQ'];
+ const data=(budgetStrategy78?after:before).details.map(r=>{
+ const net=r.grossIncome-r.cashTax78-r.irmaa;
+ const target=goal&&r.budgetAge78>=start?goal*(1+rise)**(r.budgetAge78-start):null;
+ return [r.year,r.age,r.grossIncome,r.cashTax78,r.irmaa,net,net/12,target,target?net-target:null,target?100*net/target:null,r.ssIncome,r.pension,r.existingAnnuityIncome+r.guaranteedLifetimeIncome,r.taxFreeIncome+r.inheritedRothIncomeWithdrawal,r.taxableIncomeAfterDeductions,r.tax,r.conversionTax,r.ira,r.roth,r.nonQualifiedCashAssets,r.nonQualifiedAccounts.reduce((sum,a)=>sum+a.balance,0)];
+ });
+ const active=data.filter(a=>a[7]),first=active[0]||data[0],miss=active.filter(a=>a[8]<-0.005);
+ if(!first)return;
+ const label=budgetStrategy78?'Strategy':'Baseline';
+ document.getElementById('swap78').textContent=budgetStrategy78?'Show baseline':'Show strategy';
+ const cards=[['Scenario',label],['Year '+first[0]+' monthly net',money(first[6])],['First shortfall',miss.length?'Year '+miss[0][0]:active.length?'None':'No active target'],['Years on target',active.length?(active.length-miss.length)+' of '+active.length:'—']];
+ document.getElementById('ledger78').innerHTML='<div class="metrics">'+cards.map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')+'</div><div class="ledger"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+data.map(row=>'<tr>'+row.map((v,i)=>'<td style="'+(i===8&&v!==null?'font-weight:bold;color:'+(v<0?'#ad3325':'#057256'):'')+'">'+(v===null?'—':i<2?v:i===9?v.toFixed(1)+'%':money(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ csv78=[['Scenario',...head],...data.map(row=>[label,...row.map((v,i)=>v===null?'':i===1?'Age '+v:i===0?v:v.toFixed(2))])].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+}
+function export78(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv78],{type:'text/csv'}));a.download='Income-'+(budgetStrategy78?'Strategy':'Baseline')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function el79(id){return document.getElementById(id)}
+function is79(){return el79('route79').value==='nae'}
+function toggle79(){
+ const active=is79(),panel=el79('nae79');
+ if(!panel.dataset.bound){
+  panel.dataset.bound='1';
+  panel.addEventListener('input',e=>{if(!e.target.closest('#nSave')&&is79())run79()});
+  panel.addEventListener('change',e=>{if(!e.target.closest('#nSave')&&is79())run79()});
+ }
+ if(active!==document.body.classList.contains('nae')){
+  document.body.classList.toggle('nae',active);panel.hidden=!active;
+  for(const id of ['clientName','filingStatus','projectionStartYear','hBirthDate','hAge','wBirthDate','wAge','planningHorizonAge','taxInflation','seniorDeduction','save']){
+   const node=id==='save'?document.querySelector('.client-save-panel'):el79(id).closest('.field');
+   if(active){
+    node.return79=document.createComment(id);node.before(node.return79);
+    el79(id==='save'?'nSave':'nShared').append(node);
+   }else node.return79.replaceWith(node);
+  }
+ }
+ return active;
+}
+function run79(){
+ const report=el79('nReport'),v=k=>Number(el79('n'+k).value);
+ report.replaceChildren();report.rows79=null;
+ try{
+ setupSpouseVisibility();refreshClientProjectionAges();
+ const married=el79('filingStatus').value==='MFJ',status=el79('filingStatus').value;
+ for(const e of document.querySelectorAll('#nae79 input[type=number]')){
+ if(e.closest('#nSave')||(!married&&e.id==='wAge'))continue;
+ if(!e.validity.valid||e.value==='')throw Error('Check '+e.closest('.field').querySelector('label').textContent+'.');
+ }
+ const h=num('hAge'),w=num('wAge'),first=projectionStartYear(),count=planningHorizonAge()-h+1;
+ if(h<18||h>100||(married&&(w<18||w>120))||clientProjectionInputErrors().length||count<1||!Number.isInteger(v('Start'))||v('Start')>count)throw Error('Check birth dates, planning horizon and first payment year.');
+ const overrides=new Map();
+ for(const line of el79('nSchedule').value.split(/\n/).filter(x=>x.trim())){
+ const parts=line.split(',').map(x=>x.trim()),[y,p,r,c,end]=parts.map(Number);
+ if(parts.length!==5||parts.some(x=>!/^\d+(\.\d+)?$/.test(x)||Number(x)>1e12)||!Number.isInteger(y)||y<first||y>=first+count||overrides.has(y)||c>Math.max(0,p-r))throw Error('Check the carrier schedule. Use five nonnegative figures per line, one year within the plan per row. Eligible dollars cannot exceed payment less RMD.');
+ overrides.set(y,{p,r,c,end});
+ }
+ if(!v('Pay')&&!overrides.size)throw Error('Enter an annual lifetime payment or a carrier schedule to begin.');
+ const eligible=el79('nEligible').value==='yes',startRmd=clientRmdStartAge('hAge');
+ let ira=v('Value'),roth=v('Roth'),nq=v('Nq'),total=0,gap=0,firstGap=0,shortRmd=0;
+ const rows=[],head=['Year','Age','Payment','RMD due','Eligible','To Roth','Cash kept','Fed. tax','Net cash','Roth end','NQ end','IRA end','Target','Surplus / gap','RMD unmet'];
+ for(let i=0;i<count;i++){
+ const year=first+i,age=h+i,manual=overrides.get(year);
+ const avail=ira*(1+v('Credit')/100);
+ const p=manual?.p??(i+1<v('Start')?0:v('Pay')*(1+v('Raise')/100)**(i+1-v('Start')));
+ const r=manual?.r??(age>=startRmd?ira/uniformLifetimeDivisor(age):0);
+ const cap=eligible?(manual?.c??Math.max(0,Math.min(p,avail)-r)):0;
+ const conv=cap*v('Share')/100,cash=p-conv,unmet=Math.max(0,r-p);
+ ira=manual?.end??Math.max(0,avail-p);
+ roth=roth*(1+v('Rate')/100)+conv;nq*=1+v('Growth')/100;
+ const ordinary=p+v('Other'),income=ordinary+taxableSS(v('SS'),ordinary,status);
+ const tax=ordinaryTax(income,getTaxConfig(status,i+1,age,w+i,income));
+ const net=cash+v('Other')+v('SS')-tax,target=v('Need')*(1+v('Infl')/100)**i;
+ total+=conv;gap+=Math.max(0,target-net);shortRmd+=unmet;
+ if(net<target&&!firstGap)firstGap=year;
+ rows.push([year,age,p,r,cap,conv,cash,tax,net,roth,nq,ira,target,net-target,unmet]);
+ }
+ report.rows79=[head,...rows];
+ const money=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+ const metrics=[['Total Roth deposits',total],['Ending Roth',roth],['Ending brokerage',nq],['Unfunded cash needs',gap]];
+ report.innerHTML='<h2 class="section-title">NAE Conversion Strategy · '+first+'–'+(first+count-1)+'</h2><b id="nName"></b><p class="small">'+(eligible?v('Share')+'% of assumed eligible payments converted':'Eligibility unconfirmed • no conversions')+' · Roth growth '+v('Rate')+'% · Brokerage growth '+v('Growth')+'% · '+status+' · '+overrides.size+' carrier overrides</p>'+
+ '<div id="nMetrics">'+metrics.map(([k,x])=>'<div>'+k+'<b>'+money(x)+'</b></div>').join('')+'</div>'+
+ (shortRmd?'<p class="mode-warning">Unmet RMDs total '+money(shortRmd)+'. Resolve the missing distributions before relying on taxes or balances. No extra withdrawal is assumed.</p>':'')+
+ (firstGap?'<p class="mode-warning">First cash shortfall in '+firstGap+'. Outside funding is required. No brokerage or Roth withdrawals are assumed.</p>':'')+
+ '<div class="scroll79"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((x,j)=>'<td'+(j===13&&x<0?' style="color:#a22"':'')+'>'+(j<2?x:money(x))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+ '<p class="small">Annual payment '+money(v('Pay'))+' from plan year '+v('Start')+' with '+v('Raise')+'% increases. Opening IRA '+money(v('Value'))+' at '+v('Credit')+'%, Roth '+money(v('Roth'))+', brokerage '+money(v('Nq'))+'. Other taxable cash '+money(v('Other'))+', Social Security '+money(v('SS'))+' annually. Spending starts at '+money(v('Need'))+' with '+v('Infl')+'% inflation.</p>'+
+ '<p class="small">Illustration only. Contract growth precedes payments. Lifetime cash continues at depletion. Estimated RMDs use prior value and the Uniform Lifetime Table from age '+startRmd+'. Confirm actual distributions and conversion eligibility with the custodian. Year-end Roth deposits are excluded from cash. Federal tax counts the full pre-tax payment once. Filing status and other income stay fixed. State tax, IRMAA, survivor changes and penalties are excluded. Surplus stays outside the model. Brokerage growth is net of tax and fees. No sale or inheritance tax treatment is assumed.</p>';
+ el79('nName').textContent=el79('clientName').value;
+ return true;
+ }catch(err){report.textContent=err.message;return false}
+}
+function download79(){
+ const data=el79('nReport').rows79.map((r,i)=>r.map((x,j)=>i&&j>1?x.toFixed(2):x).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download='NAE-Conversion-Strategy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
 function calculate(){
+  if(toggle79())return run79();
+
   setupSpouseVisibility();
   refreshClientDisplay();
   refreshClientProjectionAges();
@@ -3794,6 +3953,7 @@ function calculate(){
   document.getElementById('estateExplain').textContent += ' ' + rothAnnuityFundingAssumptionText();
   if(after.rothAnnuityFundingMissingAtStart) document.getElementById('estateExplain').textContent += ' Funding check: linked annuity income starts before any converted Roth balance is available; verify the funding and income start years.';
   renderDetailPreview(after);
+  render78(before,after);
   document.getElementById('onscreenDisclaimer').textContent = DISCLAIMER;
 }
 
@@ -4671,7 +4831,7 @@ function validateReportInputs(){
   return errors;
 }
 
-function generatePDF(){
+function generatePDF(){if(is79()){if(run79())window.print();return;}
   try{
   const validationErrors=validateReportInputs();
   if(validationErrors.length){ alert('Report cannot be generated until these input errors are corrected:\n\n- '+validationErrors.join('\n- ')); return; }
@@ -5984,6 +6144,8 @@ function applyPlannerClientCase(clientCase){
     clientSaveStatus('Could not load saved client case.');
     return;
   }
+  document.getElementById('route79').value='standard';
+  document.querySelectorAll('#nae79 [id^="n"]').forEach(e=>{if(e.matches('input,textarea'))e.value=e.defaultValue;if(e.matches('select'))e.selectedIndex=0});
   setAdditionalAccountsFromSave(clientCase.additionalAccounts);
   setInheritedIraAccountsFromSave(clientCase.inheritedIraAccounts);
   setProposedAnnuitiesFromSave(clientCase.proposedAnnuities);
