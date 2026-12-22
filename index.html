@@ -300,7 +300,7 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
 #nae79 tr{break-inside:avoid}#nMetrics{grid-template-columns:repeat(4,1fr)}#nMetrics b{font-size:12pt}
 }
 </style>
-<div id="choose79" class="card"><div class="field"><label for="route79">V79 · Conversion strategy</label><select id="route79" onchange="calculate()"><option value="standard">Traditional Roth Conversion Strategy</option><option value="nae">NAE Conversion Strategy</option></select></div></div>
+<div id="choose79" class="card"><div class="field"><label for="route79">V80 · Conversion strategy</label><select id="route79" onchange="calculate()"><option value="standard">Traditional Roth Conversion Strategy</option><option value="nae">NAE Conversion Strategy</option></select></div></div>
 <section hidden id="nae79">
 <div class="card noPrint"><h2 class="section-title">NAE Conversion Strategy</h2>
 <p class="small">Model one fully pre-tax IRA annuity for Client 1. Household details, projection dates and tax settings below are shared. Only the inputs shown here drive this illustration. Enter annual amounts in dollars.</p>
@@ -677,7 +677,15 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
               </div>
             </div>
           </div>
-          <div class="field"><label>Planned IRA Withdrawal Annual</label><input id="plannedIraWithdrawal" type="number" value="0" step="1000" /></div>
+          <div class="account-panel" style="grid-column:1/-1;border:2px solid #c69a47">
+<div class="field"><label for="gapPriority80">Income Gap Funding Priority</label>
+<select id="gapPriority80"><option value="legacy">Existing account settings (V79 order)</option><option value="nri">Nonqualified Assets First</option><option value="inr">Traditional IRA First</option><option value="rni">Roth IRA First</option><option value="nir">Preserve Roth for Beneficiaries</option><option value="custom">Custom Withdrawal Order</option></select></div>
+<div class="field" id="custom80"><label for="gapOrder80">Custom Withdrawal Order</label><select id="gapOrder80"><option value="nir">NQ → IRA → Roth</option><option value="nri">NQ → Roth → IRA</option><option value="irn">IRA → Roth → NQ</option><option value="inr">IRA → NQ → Roth</option><option value="rni">Roth → NQ → IRA</option><option value="rin">Roth → IRA → NQ</option></select></div>
+<div class="small" id="help80" style="margin:10px 0;line-height:1.5"></div>
+<div class="field"><label>Primary NQ minimum to preserve ($)</label><input id="primaryReserve80" type="number" min="0" value="0"></div>
+<div class="field" id="mixed80"><label>Additional NQ pooled cost basis ($) when a primary account also exists</label><input id="extraBasis80" type="number" min="0" value="0"></div>
+<div class="small">For automatic withdrawals only, set Planned NQ Withdrawal Annual to zero. Under Additional Accounts, choose Yes for each eligible NQ account and set its minimum balance. Enter the pooled basis below in NQ / Brokerage Cost Basis if there is no primary account. Verify the tax treatment before presenting results.</div></div>
+<div class="field"><label>Planned IRA Withdrawal Annual</label><input id="plannedIraWithdrawal" type="number" value="0" step="1000" /></div>
           <div class="field"><label>IRA Withdrawal Stops At Age</label><input id="plannedIraEndAge" type="number" value="70" min="40" max="95" step="1" /></div>
           <div class="field"><label>Planned NQ Withdrawal Annual</label><input id="plannedNqWithdrawal" type="number" value="0" step="1000" /></div>
           <div class="field"><label>NQ Withdrawal Starts At Age</label><input id="plannedNqStartAge" type="number" value="67" min="40" max="95" step="1" /></div>
@@ -688,7 +696,7 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
           <div class="field"><label>NQ Withdrawal Tax Treatment</label>
             <select id="nqTaxTreatment">
               <option value="taxfree" selected>Tax-Free Return of Basis</option>
-              <option value="prorata">Pro Rata Basis / Capital Gain</option>
+              <option value="prorata">Pro Rata Basis / Long-Term Capital Gain</option>
               <option value="custom">Custom Taxable Percentage</option>
               <option value="ordinary">100% Taxable Ordinary Income</option>
             </select>
@@ -769,7 +777,7 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
                 <div class="field"><label>Growth %</label><input class="additionalAccountGrowth" type="number" value="6" step="0.1" /></div>
                 <div class="field"><label>Include in Roth Conversion? (Traditional IRA Only)</label><select class="additionalAccountIncludeConversion"><option value="yes" selected>Yes - Include in Conversion Pool</option><option value="no">No - Keep Liquid / Unconverted</option></select></div>
                 <div class="field"><label>Beneficiary Income-Tax Treatment</label><select class="additionalAccountLegacyTreatment"><option value="aftertax" selected>After-Tax Asset - Received Without Income Tax</option><option value="taxable">Tax-Deferred Asset - Taxable to Beneficiary</option></select></div>
-                <div class="field"><label>Available to Fund Income Gaps? (Non-Qualified Only)</label><select class="additionalAccountGapAvailable"><option value="no" selected>No - Preserve for Emergency / Legacy</option><option value="yes">Yes - Use After IRA Is Exhausted</option></select></div>
+                <div class="field"><label>Available to Fund Income Gaps? (Non-Qualified Only)</label><select class="additionalAccountGapAvailable"><option value="no" selected>No - Preserve for Emergency / Legacy</option><option value="yes">Yes – Follow Income Gap Funding Priority</option></select></div>
                 <div class="field"><label>Minimum Balance to Preserve ($)</label><input class="additionalAccountMinimumReserve" type="number" value="0" min="0" step="1000" /></div>
                 <div class="field"><label>Use Existing Roth for Retirement Income?</label><select class="additionalAccountRothIncomeEnabled"><option value="no" selected>No - Preserve Roth</option><option value="yes">Yes - Fund Income Gaps</option></select><div class="mode-help">Applies only to an existing Roth account. Converted Roth dollars remain subject to their separate modeled availability.</div></div>
                 <div class="field"><label>Qualified for Tax-Free Withdrawals?</label><select class="additionalAccountRothQualified"><option value="yes" selected>Yes - Qualified</option><option value="no">No / Confirm With Tax Advisor</option></select></div>
@@ -973,7 +981,7 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
 </style>
 <h2 class="section-title">Income &amp; Portfolio Summary · V79</h2>
 <div class="btn-row"><button type="button" class="primary" onclick="budgetStrategy78=!budgetStrategy78;calculate()" id="swap78">Show baseline</button><button type="button" class="gold" onclick="calculate();export78()">Export income CSV</button></div>
-<div id="ledger78"></div>
+<div id="preview80"></div><div id="ledger78"></div>
 <p class="small">Net cash assumes regular federal tax and modeled IRMAA come from household cash. Gross cash already excludes RMD dollars used for conversion tax. Remaining conversion tax is funded separately. State taxes and other Medicare costs are excluded.</p>
 <p class="small">Set the annual net target in the income inputs. It starts at the first goal age and rises with net spending inflation, including through survivor years. This comparison does not change withdrawals or portfolio balances. The original projections still reinvest gross income above the gross goal and may overstate savings if taxes come from income.</p>
 </div><div class="card">
@@ -1041,7 +1049,7 @@ function additionalAccountRowHtml(index, values={}){
     </select></div>
     <div class="field"><label>Available to Fund Income Gaps? (Non-Qualified Only)</label><select class="additionalAccountGapAvailable">
       <option value="no" ${availableForGap!=='yes'?'selected':''}>No - Preserve for Emergency / Legacy</option>
-      <option value="yes" ${availableForGap==='yes'?'selected':''}>Yes - Use After IRA Is Exhausted</option>
+      <option value="yes" ${availableForGap==='yes'?'selected':''}>Yes – Follow Income Gap Funding Priority</option>
     </select></div>
     <div class="field"><label>Minimum Balance to Preserve ($)</label><input class="additionalAccountMinimumReserve" type="number" value="${minimumReserve}" min="0" step="1000" /></div>
     <div class="field"><label>Use Existing Roth for Retirement Income?</label><select class="additionalAccountRothIncomeEnabled">
@@ -1227,7 +1235,7 @@ function incomeGoalAssumptionText(){
     : `${incomeGoalSummaryText()}.`;
 }
 const DISCLAIMER = `The following calculations are made available as self-help tools for independent use. Thesauros Planning Group does not guarantee applicability to any individual circumstances. Thesauros Planning Group encourages you to seek personal guidance from qualified professionals regarding all personal finance issues. This analysis is based solely on the information you provide. The results presented by this calculator are hypothetical and for illustrative purposes, and do not represent the current or future performance of any specific financial product. No guarantees are made as to the accuracy of any projection. All financial products carry a degree of risk, and past performance is not a guarantee of future results. Generally, the greater the return, the greater the risk. This calculator does not reflect any possible taxes. It also does not reflect fees, expenses and charges that may be associated with a financial product holding the savings. Intellectual Property of Thesauros Planning Group: "Unauthorized duplication, distribution, or reproduction of this work in any form is strictly prohibited and will result in legal consequences".`;
-const ENGINE_VERSION = 'V79.0';
+const ENGINE_VERSION = 'V80.0';
 
 function handleClientTranscriptUpload(event){
   const file = event?.target?.files?.[0];
@@ -2259,7 +2267,7 @@ function safeCalculate(){
   }
 }
 
-const allIds = ['netBudget78','budgetRise78','strategyMasterMode','desiredIncome','incomeCola','incomeStartAge','planningHorizonAge','scenarioMode','filingStatus','deathWho','deathAge','includeTaxFundingComparison','includeLegacyValueComparison','includeTaxRatesOnComparison','includeIRMAAOnComparison','includeBrokerageEstateOnComparison','includeBrokerageDetailColumns','targetBracket','taxInflation','seniorDeduction','bonusPct','premium','client1LifetimeIncomeIraFunding','client2LifetimeIncomeIraFunding','startYear','conversionYears','conversionCompletionMode','hAge','wAge','hIra','wIra','plannedIraWithdrawal','plannedIraEndAge','plannedNqWithdrawal','plannedNqStartAge','plannedNqEndAge','nqAccountValue','nqCostBasis','nqGrowthRate','nqTaxTreatment','nqCustomTaxablePct','alimonyDeduction','alimonyEndAge','cola','hSSAge','hSS','hSSTiming','hSSStartMonth','wSSAge','wSS','wSSTiming','wSSStartMonth','hCurrentIncome','hTaxableIncome','hIncomeEndAge','wCurrentIncome','wTaxableIncome','wIncomeEndAge','rentalIncomeEnabled','rentalIncomeTitle','rentalGrossIncome','rentalTaxableIncome','rentalStartAge','rentalEndAge','rentalIncomeCola','rentalIncomeOwner','rentalIncomeSurvivorPct','investmentInterestIncome','investmentOrdinaryDividends','investmentQualifiedDividends','investmentIncomeStartAge','investmentIncomeEndAge','investmentIncomeGrowth','growth','outsideAssets','desiredIncome','clientName','client1Name','client2Name','applySpousal','hFRAAge','hPIA','wPIA','wOwnSSCurrent','spousalFactor','feePct','feeType','fiaEnabled','fiaRothIncomeFunding','fiaTitle','fiaInitialIncomePayment','fiaInitialPaymentDays','fiaAnnualIncome','fiaJointIncomeStartMonth','fiaStartYear','fiaCola','fiaOwner','fiaSurvivorPct','fiaSurvivorCustom','fiaDeathBenefitHorizon','fiaProjectedResidualHorizon','widowSwitchEnabled','widowSSAnnual','widowSSStartAge','ownSSAnnualAtSwitch','ownSSSwitchAge','iraPctScheduleEnabled','iraBridgePct','iraBridgeStartAge','iraBridgeEndAge','iraPostPct','iraPostStartAge','existingAnnuityCompareEnabled','existingAnnuityTaxablePct','existingAnnuity1Title','existingAnnuity1Value','existingAnnuity1Income','existingAnnuity1StartAge','existingAnnuity2Title','existingAnnuity2Value','existingAnnuity2Income','existingAnnuity2StartAge','existingAnnuity1Owner','existingAnnuity1Payout','existingAnnuity1IncludedInIra','existingAnnuity2IncludedInIra','existingAnnuity2Owner','existingAnnuity2Payout','irmaaOptimizationMode','irmaaMaxConversionYears','irmaaSafetyBuffer','irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'];
+const allIds = ['gapPriority80','gapOrder80','extraBasis80','primaryReserve80','netBudget78','budgetRise78','strategyMasterMode','desiredIncome','incomeCola','incomeStartAge','planningHorizonAge','scenarioMode','filingStatus','deathWho','deathAge','includeTaxFundingComparison','includeLegacyValueComparison','includeTaxRatesOnComparison','includeIRMAAOnComparison','includeBrokerageEstateOnComparison','includeBrokerageDetailColumns','targetBracket','taxInflation','seniorDeduction','bonusPct','premium','client1LifetimeIncomeIraFunding','client2LifetimeIncomeIraFunding','startYear','conversionYears','conversionCompletionMode','hAge','wAge','hIra','wIra','plannedIraWithdrawal','plannedIraEndAge','plannedNqWithdrawal','plannedNqStartAge','plannedNqEndAge','nqAccountValue','nqCostBasis','nqGrowthRate','nqTaxTreatment','nqCustomTaxablePct','alimonyDeduction','alimonyEndAge','cola','hSSAge','hSS','hSSTiming','hSSStartMonth','wSSAge','wSS','wSSTiming','wSSStartMonth','hCurrentIncome','hTaxableIncome','hIncomeEndAge','wCurrentIncome','wTaxableIncome','wIncomeEndAge','rentalIncomeEnabled','rentalIncomeTitle','rentalGrossIncome','rentalTaxableIncome','rentalStartAge','rentalEndAge','rentalIncomeCola','rentalIncomeOwner','rentalIncomeSurvivorPct','investmentInterestIncome','investmentOrdinaryDividends','investmentQualifiedDividends','investmentIncomeStartAge','investmentIncomeEndAge','investmentIncomeGrowth','growth','outsideAssets','desiredIncome','clientName','client1Name','client2Name','applySpousal','hFRAAge','hPIA','wPIA','wOwnSSCurrent','spousalFactor','feePct','feeType','fiaEnabled','fiaRothIncomeFunding','fiaTitle','fiaInitialIncomePayment','fiaInitialPaymentDays','fiaAnnualIncome','fiaJointIncomeStartMonth','fiaStartYear','fiaCola','fiaOwner','fiaSurvivorPct','fiaSurvivorCustom','fiaDeathBenefitHorizon','fiaProjectedResidualHorizon','widowSwitchEnabled','widowSSAnnual','widowSSStartAge','ownSSAnnualAtSwitch','ownSSSwitchAge','iraPctScheduleEnabled','iraBridgePct','iraBridgeStartAge','iraBridgeEndAge','iraPostPct','iraPostStartAge','existingAnnuityCompareEnabled','existingAnnuityTaxablePct','existingAnnuity1Title','existingAnnuity1Value','existingAnnuity1Income','existingAnnuity1StartAge','existingAnnuity2Title','existingAnnuity2Value','existingAnnuity2Income','existingAnnuity2StartAge','existingAnnuity1Owner','existingAnnuity1Payout','existingAnnuity1IncludedInIra','existingAnnuity2IncludedInIra','existingAnnuity2Owner','existingAnnuity2Payout','irmaaOptimizationMode','irmaaMaxConversionYears','irmaaSafetyBuffer','irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'];
 allIds.splice(allIds.indexOf('planningHorizonAge'), 0,
   'tieredIncomeEnabled','incomeGoalAgeOwner',
   'incomeTier1StartAge','incomeTier1EndAge','incomeTier1Amount','incomeTier1ColaEnabled','incomeTier1Cola',
@@ -2882,7 +2890,11 @@ function buildScenario(useStrategy){
   // non-qualified accounts for backward compatibility.
   const enteredNqAccountValue = Math.max(0, num('nqAccountValue'));
   let nqBalance = enteredNqAccountValue > 0 ? enteredNqAccountValue : Math.max(0, additionalNq);
-  let nqBasis = Math.min(nqBalance, Math.max(0, num('nqCostBasis') || nqBalance));
+  const preference80=document.getElementById('gapPriority80').value||'legacy';
+  const order80=useStrategy&&preference80!=='legacy'?(preference80==='custom'?document.getElementById('gapOrder80').value:preference80):'';
+  const long80=document.getElementById('nqTaxTreatment').value==='prorata';
+  let nqBasis=Math.min(nqBalance,Math.max(0,num('nqCostBasis')||(long80?0:nqBalance)));
+  let extraBasis80=Math.min(additionalNq,Math.max(0,num('extraBasis80')||(long80?0:additionalNq)));
   const proposedNqFunding = useStrategy && masterMode!=='rothOnly' ? additionalProposedAnnuities.filter(a=>a.fundingSource==='nonqualified').reduce((s,a)=>s+a.fundingAmount,0) : 0;
   if(proposedNqFunding>0){
     const funded=Math.min(nqBalance,proposedNqFunding);
@@ -3138,6 +3150,15 @@ function buildScenario(useStrategy){
     const rmd=conversionPoolRmd+liquidTraditionalRmd+inheritedIraRmd;
     const totalRequiredRmd = rmd + annuityRmdCredit;
 
+    // Recompute from opening balances until the RMD portion diverted to conversion tax agrees with spendable cash.
+    const openingRoth80=additionalRothAccounts.map(a=>a.balance);
+    const openingInherited80=inheritedIraRmdByAccount.map(a=>({...a}));
+    const originalInherited80=[inheritedRothDistribution,inheritedRothIncomeWithdrawal,conversionFinishedYear];
+    let withheld80=0;
+    const solve80=()=>{
+    additionalRothAccounts.forEach((a,k)=>a.balance=openingRoth80[k]);
+    inheritedIraRmdByAccount.forEach((a,k)=>Object.assign(a,openingInherited80[k]));
+    [inheritedRothDistribution,inheritedRothIncomeWithdrawal,conversionFinishedYear]=originalInherited80;
     let rothWithdrawal = 0;
     let existingRothIncomeWithdrawal = 0;
     const existingRothIncomeByAccount = additionalRothAccounts.map(a=>({title:a.title,amount:0}));
@@ -3170,7 +3191,7 @@ function buildScenario(useStrategy){
     const nqAvailableForYear = hasTrackedNqAccount ? Math.min(plannedNqWithdrawal, nqBalance) : plannedNqWithdrawal;
     let nqUsed = Math.max(0, nqAvailableForYear);
     const plannedNqWithdrawalsByAccount = additionalNqAccounts.map(()=>0);
-    if(nqUsed > 0 && enteredNqAccountValue <= 0 && additionalNqAccounts.length){
+    if(!order80 && nqUsed > 0 && enteredNqAccountValue <= 0 && additionalNqAccounts.length){
       const balanceBeforePlannedWithdrawal = additionalNqAccounts.reduce((sum,a)=>sum+a.balance,0);
       additionalNqAccounts.forEach((a,index)=>{
         const share = balanceBeforePlannedWithdrawal > 0 ? a.balance / balanceBeforePlannedWithdrawal : 0;
@@ -3178,33 +3199,9 @@ function buildScenario(useStrategy){
       });
     }
 
-    // Separate the cash withdrawal from the amount that is taxable. This allows a
-    // brokerage withdrawal to be shown as tax-free return of basis without falsely
-    // increasing taxable income, while still preventing basis from being used twice.
-    let nqTaxableWithdrawal = 0;
-    let nqTaxFreeWithdrawal = 0;
-    let nqBasisReduction = 0;
-    if(nqUsed > 0){
-      if(nqTaxTreatment === 'ordinary'){
-        nqTaxableWithdrawal = nqUsed;
-      } else if(nqTaxTreatment === 'custom'){
-        nqTaxableWithdrawal = nqUsed * nqCustomTaxablePct;
-        nqTaxFreeWithdrawal = nqUsed - nqTaxableWithdrawal;
-        nqBasisReduction = Math.min(nqBasis, nqTaxFreeWithdrawal);
-      } else if(nqTaxTreatment === 'prorata' && nqBalance > 0){
-        const basisRatio = Math.max(0, Math.min(1, nqBasis / nqBalance));
-        nqTaxFreeWithdrawal = nqUsed * basisRatio;
-        nqTaxableWithdrawal = nqUsed - nqTaxFreeWithdrawal;
-        nqBasisReduction = Math.min(nqBasis, nqTaxFreeWithdrawal);
-      } else {
-        // Tax-Free Return of Basis: only the remaining basis is tax-free. Any amount
-        // above remaining basis is conservatively treated as taxable.
-        nqTaxFreeWithdrawal = Math.min(nqUsed, nqBasis);
-        nqTaxableWithdrawal = Math.max(0, nqUsed - nqTaxFreeWithdrawal);
-        nqBasisReduction = nqTaxFreeWithdrawal;
-      }
-    }
-
+    let conversionPoolIraWithdrawal,iraWithdrawal,nqGapWithdrawal=0,primaryGap80=0;
+    const nqGapWithdrawalsByAccount=additionalNqAccounts.map(()=>0);
+    if(!order80){
     // Optional inherited-Roth income swap. On the proposed-strategy side only,
     // use tax-free inherited Roth dollars to satisfy the remaining income goal
     // before taking a personal IRA gap withdrawal. The reduced taxable IRA draw
@@ -3244,15 +3241,15 @@ function buildScenario(useStrategy){
       remainingNeed -= extraIraGapWithdrawal;
     }
 
-    let conversionPoolIraWithdrawal = Math.max(conversionPoolRmd, iraUsedForIncome + extraIraGapWithdrawal);
+    conversionPoolIraWithdrawal = Math.max(conversionPoolRmd, iraUsedForIncome + extraIraGapWithdrawal);
     conversionPoolIraWithdrawal = Math.min(ira, Math.max(0, conversionPoolIraWithdrawal));
-    const iraWithdrawal = conversionPoolIraWithdrawal + liquidTraditionalRmd + inheritedIraRmd;
+    iraWithdrawal = conversionPoolIraWithdrawal + liquidTraditionalRmd + inheritedIraRmd;
 
     // Optional account-level gap funding begins only after all available IRA
     // dollars have been used. Eligible accounts are used in the order entered,
     // while respecting each account's minimum preserved balance.
-    let nqGapWithdrawal = 0;
-    const nqGapWithdrawalsByAccount = additionalNqAccounts.map(()=>0);
+
+
     let remainingGapAfterIra = Math.max(0, desiredIncome - (baseIncome + nqUsed + existingRothIncomeWithdrawal + rothWithdrawal + iraWithdrawal));
     if(remainingGapAfterIra > 0){
       additionalNqAccounts.forEach((a,index)=>{
@@ -3266,6 +3263,66 @@ function buildScenario(useStrategy){
       });
     }
 
+
+    }else{
+      const primary=enteredNqAccountValue>0;
+      let leftPrimary=primary?Math.max(0,nqBalance-Math.max(0,num('primaryReserve80'))):0;
+      function draw80(need,scheduled){
+        const start=need,amt=Math.min(leftPrimary,need);
+        leftPrimary-=amt;need-=amt;
+        if(!scheduled)primaryGap80+=amt;
+        additionalNqAccounts.forEach((a,k)=>{
+          if(!a.availableForGap||need<=0)return;
+          const amount=Math.min(need,Math.max(0,a.balance-a.minimumReserve-plannedNqWithdrawalsByAccount[k]));
+          (scheduled?plannedNqWithdrawalsByAccount:nqGapWithdrawalsByAccount)[k]+=amount;
+          need-=amount;
+        });
+        return start-need;
+      }
+      nqUsed=draw80(Math.max(0,plannedNqWithdrawal),true);
+      let need=Math.max(0,desiredIncome-baseIncome-conversionPoolRmd-liquidTraditionalRmd+withheld80-nqUsed);
+      const protected80=conversionEnabled&&protectIraDuringConversionEnabled()&&year>=startYear&&year<=conversionEndYear;
+      const room80=protected80?0:Math.max(0,ira-conversionPoolRmd);
+      const scheduled80=Math.min(need,room80,Math.max(0,plannedIraWithdrawal-conversionPoolRmd));
+      need-=scheduled80;
+      for(const source of order80){
+        if(need<=0)break;
+        if(source==='n'){nqGapWithdrawal=draw80(need,false);need-=nqGapWithdrawal;}
+        if(source==='i'){extraIraGapWithdrawal=Math.min(need,room80-scheduled80);need-=extraIraGapWithdrawal;}
+        if(source==='r'){
+          let rothIncomeGap=need;
+      inheritedIraAccounts.forEach((a,index)=>{
+        if(rothIncomeGap <= 0 || a.taxTreatment !== 'roth' || a.rothStrategy !== 'incomeSwap' || calendarYear >= a.finalYear || a.balance <= 0.004) return;
+        const amount = Math.min(a.balance, rothIncomeGap);
+        inheritedIraRmdByAccount[index].amount += amount;
+        inheritedIraRmdByAccount[index].incomeAmount += amount;
+        inheritedRothDistribution += amount;
+        inheritedRothIncomeWithdrawal += amount;
+        rothIncomeGap -= amount;
+      });
+
+          need=rothIncomeGap;
+          need-=useExistingRothForGap('beforeIra',need);
+          need-=useExistingRothForGap('afterIra',need);
+          rothWithdrawal=Math.min(Math.max(0,need),rothBuckets.reduce((t,b)=>t+(year>=b.availableYear?b.balance:0),0));
+          need-=rothWithdrawal;
+        }
+      }
+      conversionPoolIraWithdrawal=conversionPoolRmd+scheduled80+extraIraGapWithdrawal;
+      iraWithdrawal=conversionPoolIraWithdrawal+liquidTraditionalRmd+inheritedIraRmd;
+    }
+    const secondary80=enteredNqAccountValue>0?plannedNqWithdrawalsByAccount.reduce((s,x)=>s+x,0)+nqGapWithdrawalsByAccount.reduce((s,x)=>s+x,0):0;
+    function basis80(sale,basis,value){
+      if(nqTaxTreatment==='ordinary')return 0;
+      if(nqTaxTreatment==='custom')return sale*(1-nqCustomTaxablePct);
+      if(long80)return value>0?sale*Math.min(1,basis/value):0;
+      return Math.min(sale,basis);
+    }
+    const nqBasisReduction=basis80(Math.max(0,nqUsed+nqGapWithdrawal-secondary80),nqBasis,nqBalance);
+    const extraReduction80=basis80(secondary80,extraBasis80,additionalNqAccounts.reduce((s,a)=>s+a.balance,0));
+    const nqTaxFreeWithdrawal=nqBasisReduction+extraReduction80;
+    const nqTaxableWithdrawal=Math.max(0,nqUsed+nqGapWithdrawal-nqTaxFreeWithdrawal);
+    const gain80=long80?nqTaxableWithdrawal:0;
     // User-entered taxable income portions exclude Social Security.
     // Taxable Social Security is calculated separately from provisional income.
     // IMPORTANT: Roth conversions count in provisional income for Social Security taxation.
@@ -3351,8 +3408,8 @@ function buildScenario(useStrategy){
     const taxableBaseAfterConversion = Math.max(0, taxableNonSSBeforeConversion + conversion + taxableSSAfterConversion);
     const taxCfgBefore = getTaxConfig(currentStatus, year, hAge, wAge, taxableBaseBeforeConversion);
     const taxCfgAfter = getTaxConfig(currentStatus, year, hAge, wAge, taxableBaseAfterConversion);
-    const baseTax = federalTaxWithQualifiedDividends(taxableBaseBeforeConversion, qualifiedDividends, taxCfgBefore);
-    const totalTaxWithConversion = federalTaxWithQualifiedDividends(taxableBaseAfterConversion, qualifiedDividends, taxCfgAfter);
+    const baseTax = federalTaxWithQualifiedDividends(taxableBaseBeforeConversion, qualifiedDividends+gain80, taxCfgBefore);
+    const totalTaxWithConversion = federalTaxWithQualifiedDividends(taxableBaseAfterConversion, qualifiedDividends+gain80, taxCfgAfter);
     conversionTax = Math.max(0, totalTaxWithConversion - baseTax);
     // RMD-first funding uses distributed RMD cash to pay conversion taxes. The
     // RMD remains fully taxable and is never converted. Only an uncovered tax
@@ -3363,6 +3420,17 @@ function buildScenario(useStrategy){
     const conversionTaxDeductedFromConversion = useStrategy
       ? (selectedTaxFundingMethod==='outside' ? 0 : Math.max(0,conversionTax-rmdAppliedToConversionTax))
       : 0;
+
+    return {rothWithdrawal,existingRothIncomeWithdrawal,existingRothIncomeByAccount,extraIraGapWithdrawal,nqUsed,plannedNqWithdrawalsByAccount,nqTaxableWithdrawal,nqTaxFreeWithdrawal,nqBasisReduction,conversionPoolIraWithdrawal,iraWithdrawal,nqGapWithdrawal,nqGapWithdrawalsByAccount,taxableSSIncome,conversion,automaticBracketMaximum,advisorEnteredConversion,manualConversionExceedsTargetBracket,conversionTax,taxableBaseBeforeConversion,taxableBaseAfterConversion,taxCfgBefore,taxCfgAfter,baseTax,totalTaxWithConversion,rmdAppliedToConversionTax,conversionTaxDeductedFromConversion,primaryGap80,extraReduction80,gain80};
+    };
+    let result80=solve80();
+    for(let pass=0;order80&&Math.abs(result80.rmdAppliedToConversionTax-withheld80)>.001&&pass<28;pass++){
+      withheld80=result80.rmdAppliedToConversionTax;
+      result80=solve80();
+    }
+    if(order80&&Math.abs(result80.rmdAppliedToConversionTax-withheld80)>.01)throw Error('RMD tax funding did not converge. Review conversion settings.');
+    const {rothWithdrawal,existingRothIncomeWithdrawal,existingRothIncomeByAccount,extraIraGapWithdrawal,nqUsed,plannedNqWithdrawalsByAccount,nqTaxableWithdrawal,nqTaxFreeWithdrawal,nqBasisReduction,conversionPoolIraWithdrawal,iraWithdrawal,nqGapWithdrawal,nqGapWithdrawalsByAccount,taxableSSIncome,conversion,automaticBracketMaximum,advisorEnteredConversion,manualConversionExceedsTargetBracket,conversionTax,taxableBaseBeforeConversion,taxableBaseAfterConversion,taxCfgBefore,taxCfgAfter,baseTax,totalTaxWithConversion,rmdAppliedToConversionTax,conversionTaxDeductedFromConversion,primaryGap80,extraReduction80,gain80}=result80;
+    let detailTax,totalTax,irmaa;
     const remainingRmdCash = Math.max(0,totalRequiredRmd-rmdAppliedToConversionTax);
     detailTax = useStrategy ? totalTaxWithConversion : baseTax;
     totalTax = detailTax;
@@ -3422,39 +3490,14 @@ function buildScenario(useStrategy){
       outside += Math.max(0, municipalEstate - priorMunicipalEstate);
     }
 
-    // Reduce NQ/outside assets by the actual NQ amount used for income this year.
-    if(nqUsed > 0){
-      if(nqBalance > 0){
-        if(enteredNqAccountValue <= 0 && additionalNqAccounts.length){
-          additionalNqAccounts.forEach((a,index)=>{
-            a.balance = Math.max(0, a.balance - (plannedNqWithdrawalsByAccount[index] || 0));
-          });
-          nqBalance = additionalNqAccounts.reduce((sum,a)=>sum+a.balance,0);
-        } else {
-          nqBalance = Math.max(0, nqBalance - nqUsed);
-        }
-      }
-      nqBasis = Math.max(0, nqBasis - nqBasisReduction);
-    }
-    if(nqGapWithdrawal > 0 && additionalNqAccounts.length){
-      additionalNqAccounts.forEach((a,index)=>{
-        a.balance = Math.max(0, a.balance - (nqGapWithdrawalsByAccount[index] || 0));
-      });
-      if(enteredNqAccountValue <= 0){
-        nqBalance = additionalNqAccounts.reduce((sum,a)=>sum+a.balance,0);
-        nqBasis = Math.max(0, nqBasis - nqGapWithdrawal);
-      }
-    }
-    if(nqBalance > 0){
-      if(enteredNqAccountValue <= 0 && additionalNqAccounts.length){
-        additionalNqAccounts.forEach(a=>{ a.balance = a.balance * (1 + a.growthPct/100); });
-        nqBalance = additionalNqAccounts.reduce((sum,a)=>sum+a.balance,0);
-      } else {
-        nqBalance = nqBalance * (1 + Math.max(0, percent('nqGrowthRate')));
-      }
-      nqBasis = Math.min(nqBalance, nqBasis);
-    }
-
+    // Debit each source once, then compound only the remaining balance.
+    const plannedExtra80=plannedNqWithdrawalsByAccount.reduce((t,x)=>t+x,0);
+    additionalNqAccounts.forEach((a,k)=>{
+      a.balance=Math.max(0,a.balance-plannedNqWithdrawalsByAccount[k]-nqGapWithdrawalsByAccount[k])*(1+a.growthPct/100);
+    });
+    nqBalance=enteredNqAccountValue>0?Math.max(0,nqBalance-nqUsed+plannedExtra80-primaryGap80)*(1+Math.max(0,percent('nqGrowthRate'))):additionalNqAccounts.reduce((s,a)=>s+a.balance,0);
+    nqBasis=Math.max(0,nqBasis-nqBasisReduction);
+    extraBasis80=Math.max(0,extraBasis80-extraReduction80);
     inheritedIraAccounts.forEach((a,index)=>{
       const distribution = Math.max(0,Number(inheritedIraRmdByAccount[index]?.amount||0));
       a.balance = Math.max(0,a.balance-distribution);
@@ -3571,7 +3614,7 @@ function buildScenario(useStrategy){
       nqGapWithdrawalsByAccount: additionalNqAccounts.map((a,index)=>({title:a.title,amount:nqGapWithdrawalsByAccount[index]||0})),
       plannedNqWithdrawalPlanned: plannedNqWithdrawal,
       nqTaxFreeWithdrawal,
-      nqTaxableWithdrawal,
+      nqTaxableWithdrawal, longTermGain80:gain80,
       nqRemainingBalance: nqBalance,
       nqRemainingBasis: nqBasis,
       extraIraGapWithdrawal,
@@ -3655,7 +3698,8 @@ function buildScenario(useStrategy){
       alimonyDeduction,
       additionalRoth,
       nqBalance,
-      nonQualifiedCashAssets: nqBalance + taxableBrokerage,
+      nqTotal80:nqBalance+(enteredNqAccountValue>0?additionalNqAccounts.reduce((sum,a)=>sum+a.balance,0):0),
+      nonQualifiedCashAssets: nqBalance + taxableBrokerage+(enteredNqAccountValue>0?additionalNqAccounts.reduce((sum,a)=>sum+a.balance,0):0),
       stepUpEligibleBrokerage: taxableBrokerage + (enteredNqAccountValue > 0 ? nqBalance : 0) + additionalNqAccounts.filter(a=>a.legacyTreatment!=='taxable').reduce((sum,a)=>sum+a.balance,0),
       nonQualifiedAccounts: additionalNqAccounts.map(a=>({title:a.title,balance:a.balance,growthPct:a.growthPct,availableForGap:a.availableForGap,minimumReserve:a.minimumReserve})),
       municipalEstate,
@@ -3809,13 +3853,17 @@ let latest=null;
 
 var budgetStrategy78=true, csv78;
 function render78(before,after){
+ const sample80=budgetStrategy78?after:before;
+ const firstDraw80=sample80.details.find(r=>r.taxFreeIncome>.004);
+ const active80=sample80.details.some(r=>r.nqGapWithdrawal>.004||r.plannedNqWithdrawal>.004);
+ document.getElementById('preview80').innerHTML=active80?'<h3>Withdrawal schedule · '+(budgetStrategy78?'Strategy':'Baseline')+'</h3><p class="small">First personal Roth draw: '+(firstDraw80?'year '+firstDraw80.year+' (age '+firstDraw80.age+')':'none projected')+'. Basis and gain are included in NQ cash.</p><div class="ledger" style="max-height:290px"><table><thead><tr>'+['Year','Age','Gross goal','NQ planned','NQ gap','Basis','Long-term gain','Roth draw','NQ left','Gross gap / surplus'].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+sample80.details.map(r=>'<tr><td>'+r.year+'</td><td>'+r.age+'</td>'+[r.incomeGoal,r.plannedNqWithdrawal,r.nqGapWithdrawal,r.nqTaxFreeWithdrawal,r.longTermGain80,r.taxFreeIncome,r.nqTotal80,r.incomeGap].map(x=>'<td>'+fmt2(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
  const start=formalIncomeGoalStartAge(),goal=Math.max(0,num('netBudget78')||0),rise=Math.max(0,num('budgetRise78')||0)/100;
  const money=n=>Math.round(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
- const head=['Year','Age','Gross cash','Regular federal tax','IRMAA','Annual net','Monthly net','Net target','Surplus / gap','Funded %','Social Security','Pension','Annuity income','Roth withdrawals','Taxable after deductions','Federal tax incl. conversion','Conversion tax','IRA','Roth','Primary NQ + brokerage','Other NQ'];
+ const head=['Year','Age','Gross cash','Regular federal tax','IRMAA','Annual net','Monthly net','Net target','Surplus / gap','Funded %','Social Security','Pension','Annuity income','Roth withdrawals','Taxable after deductions','Federal tax incl. conversion','Conversion tax','IRA','Roth','NQ gap funding','NQ planned','Basis returned','NQ taxable','NQ long-term gain included','NQ balance','Reinvested brokerage'];
  const data=(budgetStrategy78?after:before).details.map(r=>{
  const net=r.grossIncome-r.cashTax78-r.irmaa;
  const target=goal&&r.budgetAge78>=start?goal*(1+rise)**(r.budgetAge78-start):null;
- return [r.year,r.age,r.grossIncome,r.cashTax78,r.irmaa,net,net/12,target,target?net-target:null,target?100*net/target:null,r.ssIncome,r.pension,r.existingAnnuityIncome+r.guaranteedLifetimeIncome,r.taxFreeIncome+r.inheritedRothIncomeWithdrawal,r.taxableIncomeAfterDeductions,r.tax,r.conversionTax,r.ira,r.roth,r.nonQualifiedCashAssets,r.nonQualifiedAccounts.reduce((sum,a)=>sum+a.balance,0)];
+ return [r.year,r.age,r.grossIncome,r.cashTax78,r.irmaa,net,net/12,target,target?net-target:null,target?100*net/target:null,r.ssIncome,r.pension,r.existingAnnuityIncome+r.guaranteedLifetimeIncome,r.taxFreeIncome+r.inheritedRothIncomeWithdrawal,r.taxableIncomeAfterDeductions,r.tax,r.conversionTax,r.ira,r.roth,r.nqGapWithdrawal,r.plannedNqWithdrawal,r.nqTaxFreeWithdrawal,r.nqTaxableWithdrawal,r.longTermGain80,r.nqTotal80,r.taxableBrokerage];
  });
  const active=data.filter(a=>a[7]),first=active[0]||data[0],miss=active.filter(a=>a[8]<-0.005);
  if(!first)return;
@@ -3906,7 +3954,16 @@ function download79(){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download='NAE-Conversion-Strategy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 
+function guide80(){
+ const get=id=>document.getElementById(id),mode=get('gapPriority80').value;
+ const order=mode==='custom'?get('gapOrder80').value:mode;
+ get('custom80').style.display=mode==='custom'?'':'none';
+ get('mixed80').style.display=num('nqAccountValue')>0?'':'none';
+ const pools=getAdditionalAccounts().filter(a=>a.type==='nonqualified'&&a.availableForGap==='yes'&&a.funds>a.minimumReserve);
+ get('help80').textContent=(mode==='legacy'?'Existing order. Additional NQ gap funding comes last.':'Proposed plan only. After regular income, spendable RMDs and planned withdrawals, the gross gap uses '+order.split('').map(c=>({n:'NQ',i:'traditional IRA',r:'eligible Roth'})[c]).join(' → ')+'. '+(mode==='nir'?'Roth is the last resort. ':'')+'Primary NQ first, then eligible additional accounts in listed order. '+(num('nqAccountValue')<=num('primaryReserve80')&&!pools.length?'No NQ funds enabled. Check availability and reserves. ':'')+'Baseline keeps the original order.')+' Pro rata assumes pooled long-term gains. Zero basis makes the entire pro rata sale taxable. Losses, NIIT and state taxes are excluded.';
+}
 function calculate(){
+  guide80();
   if(toggle79())return run79();
 
   setupSpouseVisibility();
@@ -4362,6 +4419,9 @@ function tableConfigFromDetails(details, mode='before'){
   const showAnnuityRmdCredit = rowsData.some(r=>Number(r.annuityRmdCredit||0)>0.004);
   const showInheritedRothDistribution = rowsData.some(r => Math.abs(Number(r.inheritedRothDistribution || 0)) > 0.004);
   const showIraWithdrawal = rowsData.some(r => Math.abs(Number(r.nonRmdIraWithdrawal || 0)) > 0.004);
+  const showNqTax80=rowsData.some(r=>r.nqTaxableWithdrawal>.004);
+  const showNqBasis80=rowsData.some(r=>r.nqTaxFreeWithdrawal>.004);
+  const label80=rowsData.some(r=>r.longTermGain80>.004)?'NQ LONG-TERM\nGAIN':'NQ TAXABLE\nAMOUNT';
   const showNqWithdrawal = rowsData.some(r => Math.abs(Number(r.plannedNqWithdrawal || 0)) > 0.004);
   const showNqGapWithdrawal = rowsData.some(r => Math.abs(Number(r.nqGapWithdrawal || 0)) > 0.004);
   const showAdditionalAssets = rowsData.some(r => Math.abs(Number(r.additionalRoth || 0)) > 0.004);
@@ -4385,7 +4445,9 @@ function tableConfigFromDetails(details, mode='before'){
     cols.push(...rmdHeaders);
     if(showInheritedRothDistribution) cols.push('INHERITED ROTH\nTAX-FREE\nDISTRIBUTION');
     if(showIraWithdrawal) cols.push('OTHER IRA\nWITHDRAWAL');
-    if(showNqWithdrawal){ cols.push('NQ\nWithdrawal','TAX-FREE\nNQ BASIS','TAXABLE\nNQ AMOUNT'); }
+    if(showNqWithdrawal) cols.push('PLANNED\nNQ CASH');
+    if(showNqBasis80) cols.push('NQ BASIS\nRETURNED');
+    if(showNqTax80) cols.push(label80);
     if(showNqGapWithdrawal) cols.push('NQ CASH\nGAP FUNDING');
     const showIRMAA = reportColumnHasMoney(rowsData, ['irmaa']);
     const showExcessRmd = !!document.getElementById('includeBrokerageDetailColumns')?.checked
@@ -4412,7 +4474,9 @@ function tableConfigFromDetails(details, mode='before'){
       row.push(...rmdValues(r));
       if(showInheritedRothDistribution) row.push(fmt2(r.inheritedRothDistribution||0));
       if(showIraWithdrawal) row.push(fmt2(r.nonRmdIraWithdrawal||0));
-      if(showNqWithdrawal) row.push(fmt2(r.plannedNqWithdrawal||0), fmt2(r.nqTaxFreeWithdrawal||0), fmt2(r.nqTaxableWithdrawal||0));
+      if(showNqWithdrawal) row.push(fmt2(r.plannedNqWithdrawal||0));
+      if(showNqBasis80) row.push(fmt2(r.nqTaxFreeWithdrawal||0));
+      if(showNqTax80) row.push(fmt2(r.nqTaxableWithdrawal||0));
       if(showNqGapWithdrawal) row.push(fmt2(r.nqGapWithdrawal||0));
       row.push(fmt2(r.incomeGoal ?? r.grossIncome), fmt2(r.incomeGap || 0), fmt2(r.taxableIncome), fmt2(r.taxableIncomeAfterDeductions||0), fmt2(r.tax));
       if(showIRMAA) row.push(fmt2(r.irmaa));
@@ -4456,10 +4520,10 @@ function tableConfigFromDetails(details, mode='before'){
   cols.push(...rmdHeaders);
   if(showInheritedRothDistribution) cols.push('INHERITED ROTH\nTAX-FREE\nDISTRIBUTION');
   if(showIraWithdrawal) cols.push('OTHER IRA\nWITHDRAWAL');
-  // Show only the tax-free NQ basis portion on the After table. The total NQ
-  // withdrawal and any taxable portion remain tracked internally and included
-  // in cash-flow and tax calculations.
-  if(showTaxFreeNqBasis) cols.push('TAX-FREE\nNQ BASIS');
+
+  if(showNqWithdrawal) cols.push('PLANNED\nNQ CASH');
+  if(showNqBasis80) cols.push('NQ BASIS\nRETURNED');
+  if(showNqTax80) cols.push(label80);
   if(showNqGapWithdrawal) cols.push('NQ CASH\nGAP FUNDING');
   if(showConversion) cols.push('Conversion');
   if(showConversionTax) cols.push('Conversion\nTaxes');
@@ -4495,7 +4559,9 @@ function tableConfigFromDetails(details, mode='before'){
     row.push(...rmdValues(r));
     if(showInheritedRothDistribution) row.push(fmt2(r.inheritedRothDistribution||0));
     if(showIraWithdrawal) row.push(fmt2(r.nonRmdIraWithdrawal||0));
-    if(showTaxFreeNqBasis) row.push(fmt2(r.nqTaxFreeWithdrawal||0));
+    if(showNqWithdrawal) row.push(fmt2(r.plannedNqWithdrawal||0));
+    if(showNqBasis80) row.push(fmt2(r.nqTaxFreeWithdrawal||0));
+    if(showNqTax80) row.push(fmt2(r.nqTaxableWithdrawal||0));
     if(showNqGapWithdrawal) row.push(fmt2(r.nqGapWithdrawal||0));
     if(showConversion) row.push(fmt2(r.conversion));
     if(showConversionTax) row.push(fmt2(r.conversionTax||0));
@@ -5851,6 +5917,8 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
       detailNoteY += noteHeight;
       doc.setFont(undefined,'normal');
     };
+    if(mode==='after'&&document.getElementById('gapPriority80').value!=='legacy')writeDetailNote('Income Gap Funding Priority - '+document.getElementById('gapPriority80').selectedOptions[0].text+'. '+document.getElementById('help80').textContent.split('Primary NQ')[0].replaceAll('→','then'));
+    if(details.some(r=>r.nqGapWithdrawal>0||r.plannedNqWithdrawal>0))writeDetailNote('NQ cash = scheduled sales plus gap funding. Basis returned and taxable proceeds are components of those sales. Treatment: '+document.getElementById('nqTaxTreatment').selectedOptions[0].text+'. Long-term gains use pooled basis and preferential federal rates with qualified dividends. No capital losses, NIIT or state tax modeled.');
     if(details.some(r=>Number(r.stepUpEligibleBrokerage||0)>0)) writeDetailNote('* Roth + Brokerage Estate combines projected Roth assets with eligible NQ brokerage assets and reinvested brokerage cash, assuming a full basis adjustment at death at the planning horizon. Brokerage values overlap the separate NQ / Cash Assets column and must not be added again. This is a federal income-tax legacy illustration, not an estate-tax exemption; future earnings remain taxable. NQ annuity earnings and accounts marked taxable legacy are excluded. Confirm ownership and basis-adjustment eligibility.');
     if(details.some(r=>Number(r.annuityRmdCredit||0)>0)) writeDetailNote('* RMD Met by Annuity is already included in taxable annuity income. Own IRA RMD shows any additional required cash after linked annuity payments. Linked payments reduce the owner main IRA balance once; lifetime RMD totals include the credited portion. Contract-value growth is illustrative, not an insurer death-benefit projection.');
     if(reportColumnHasMoney(details, ['inheritedIraRmd'])) writeDetailNote('Own IRA RMD shows required cash withdrawals from the clients\' own IRAs. Inherited IRA RMD shows required distributions from inherited traditional IRAs, including any final payout required by the modeled deadline.');
@@ -6152,6 +6220,7 @@ function applyPlannerClientCase(clientCase){
   setPensionRowsFromSave(clientCase.pensions);
   setBasicFieldValues({
     projectionStartYear: PROJECTION_BASE_TAX_YEAR, hBirthDate: '', wBirthDate: '',
+    gapPriority80:'legacy',gapOrder80:'nir',extraBasis80:'0',primaryReserve80:'0',
     ...clientCase.values,
     includeBrokerageEstateOnComparison: clientCase.values.includeBrokerageEstateOnComparison ?? false,
     incomeGoalAgeOwner: clientCase.values.incomeGoalAgeOwner || 'husband',
