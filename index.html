@@ -300,7 +300,7 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
 #nae79 tr{break-inside:avoid}#nMetrics{grid-template-columns:repeat(4,1fr)}#nMetrics b{font-size:12pt}
 }
 </style>
-<div id="choose79" class="card"><div class="field"><label for="route79">V83 · Conversion strategy</label><select id="route79" onchange="calculate()"><option value="standard">Traditional Roth Conversion Strategy</option><option value="nae">NAE Conversion Strategy</option></select></div></div>
+<div id="choose79" class="card"><div class="field"><label for="route79">V84 · Conversion strategy</label><select id="route79" onchange="calculate()"><option value="standard">Traditional Roth Conversion Strategy</option><option value="nae">NAE Conversion Strategy</option></select></div></div>
 <section hidden id="nae79">
 <div class="card noPrint"><h2 class="section-title">NAE Conversion Strategy</h2>
 <p class="small">Model one fully pre-tax IRA annuity for Client 1. Household details, projection dates and tax settings below are shared. Only the inputs shown here drive this illustration. Enter annual amounts in dollars.</p>
@@ -699,6 +699,10 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
 <div class="field"><label for="gapPriority80">Income Gap Funding Priority</label>
 <select id="gapPriority80"><option value="legacy">Existing account settings (V79 order)</option><option value="nri">Nonqualified Assets First</option><option value="inr">Traditional IRA First</option><option value="rni">Roth IRA First</option><option value="nir">Preserve Roth for Beneficiaries</option><option value="custom">Custom Withdrawal Order</option></select></div>
 <div class="field" id="custom80"><label for="gapOrder80">Custom Withdrawal Order</label><select id="gapOrder80"><option value="nir">NQ → IRA → Roth</option><option value="nri">NQ → Roth → IRA</option><option value="irn">IRA → Roth → NQ</option><option value="inr">IRA → NQ → Roth</option><option value="rni">Roth → NQ → IRA</option><option value="rin">Roth → IRA → NQ</option></select></div>
+<div style="border:1px solid #a1bcca;background:#f1f7fa;border-radius:10px;padding:12px;margin:10px 0">
+<div class="checkbox-row"><input id="survivorRoth84" type="checkbox"><label for="survivorRoth84">Switch to Roth first after the first death</label></div>
+<div class="small" id="info84" role="status"></div>
+</div>
 <div class="small" id="help80" style="margin:10px 0;line-height:1.5"></div>
 <div class="field"><label>Primary NQ minimum to preserve ($)</label><input id="primaryReserve80" type="number" min="0" value="0"></div>
 <div class="field" id="mixed80"><label>Additional NQ pooled cost basis ($) when a primary account also exists</label><input id="extraBasis80" type="number" min="0" value="0"></div>
@@ -1002,7 +1006,7 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
 </style>
 <h2 class="section-title">Income &amp; Portfolio Summary · V79</h2>
 <div class="btn-row"><button type="button" class="primary" onclick="budgetStrategy78=!budgetStrategy78;calculate()" id="swap78">Show baseline</button><button type="button" class="gold" onclick="calculate();export78()">Export income CSV</button></div>
-<div class="note" id="warn82"></div><div id="qResult"></div><div id="preview80"></div><div id="ledger78"></div>
+<div class="note" id="warn82"></div><div id="switch84"></div><div id="qResult"></div><div id="preview80"></div><div id="ledger78"></div>
 <p class="small">Net cash assumes regular federal tax and modeled IRMAA come from household cash. Gross cash already excludes RMD dollars used for conversion tax. Remaining conversion tax is funded separately. State taxes and other Medicare costs are excluded.</p>
 <p class="small">Set the annual net target in the income inputs. It starts at the first goal age and rises with net spending inflation, including through survivor years. This comparison does not change withdrawals or portfolio balances. The original projections still reinvest gross income above the gross goal and may overstate savings if taxes come from income.</p>
 </div><div class="card">
@@ -1256,7 +1260,7 @@ function incomeGoalAssumptionText(){
     : `${incomeGoalSummaryText()}.`;
 }
 const DISCLAIMER = `The following calculations are made available as self-help tools for independent use. Thesauros Planning Group does not guarantee applicability to any individual circumstances. Thesauros Planning Group encourages you to seek personal guidance from qualified professionals regarding all personal finance issues. This analysis is based solely on the information you provide. The results presented by this calculator are hypothetical and for illustrative purposes, and do not represent the current or future performance of any specific financial product. No guarantees are made as to the accuracy of any projection. All financial products carry a degree of risk, and past performance is not a guarantee of future results. Generally, the greater the return, the greater the risk. This calculator does not reflect any possible taxes. It also does not reflect fees, expenses and charges that may be associated with a financial product holding the savings. Intellectual Property of Thesauros Planning Group: "Unauthorized duplication, distribution, or reproduction of this work in any form is strictly prohibited and will result in legal consequences".`;
-const ENGINE_VERSION = 'V83.0';
+const ENGINE_VERSION = 'V84.0';
 
 function handleClientTranscriptUpload(event){
   const file = event?.target?.files?.[0];
@@ -2289,7 +2293,7 @@ function safeCalculate(){
 }
 
 function rate83(kind){return document.getElementById('show'+kind+'83').checked;}
-const allIds = ['qMode82','qFixed82','qFunds82','exempt82','qConfirm82','qEnable', 'qOwner', 'qReserve', 'qGrowth', 'qStart', 'qPercent', 'qLimit','gapPriority80','gapOrder80','extraBasis80','primaryReserve80','netBudget78','budgetRise78','strategyMasterMode','desiredIncome','incomeCola','incomeStartAge','planningHorizonAge','scenarioMode','filingStatus','deathWho','deathAge','includeTaxFundingComparison','includeLegacyValueComparison','showEffective83','showMarginal83','includeIRMAAOnComparison','includeBrokerageEstateOnComparison','includeBrokerageDetailColumns','targetBracket','taxInflation','seniorDeduction','bonusPct','premium','client1LifetimeIncomeIraFunding','client2LifetimeIncomeIraFunding','startYear','conversionYears','conversionCompletionMode','hAge','wAge','hIra','wIra','plannedIraWithdrawal','plannedIraEndAge','plannedNqWithdrawal','plannedNqStartAge','plannedNqEndAge','nqAccountValue','nqCostBasis','nqGrowthRate','nqTaxTreatment','nqCustomTaxablePct','alimonyDeduction','alimonyEndAge','cola','hSSAge','hSS','hSSTiming','hSSStartMonth','wSSAge','wSS','wSSTiming','wSSStartMonth','hCurrentIncome','hTaxableIncome','hIncomeEndAge','wCurrentIncome','wTaxableIncome','wIncomeEndAge','rentalIncomeEnabled','rentalIncomeTitle','rentalGrossIncome','rentalTaxableIncome','rentalStartAge','rentalEndAge','rentalIncomeCola','rentalIncomeOwner','rentalIncomeSurvivorPct','investmentInterestIncome','investmentOrdinaryDividends','investmentQualifiedDividends','investmentIncomeStartAge','investmentIncomeEndAge','investmentIncomeGrowth','growth','outsideAssets','desiredIncome','clientName','client1Name','client2Name','applySpousal','hFRAAge','hPIA','wPIA','wOwnSSCurrent','spousalFactor','feePct','feeType','fiaEnabled','fiaRothIncomeFunding','fiaTitle','fiaInitialIncomePayment','fiaInitialPaymentDays','fiaAnnualIncome','fiaJointIncomeStartMonth','fiaStartYear','fiaCola','fiaOwner','fiaSurvivorPct','fiaSurvivorCustom','fiaDeathBenefitHorizon','fiaProjectedResidualHorizon','widowSwitchEnabled','widowSSAnnual','widowSSStartAge','ownSSAnnualAtSwitch','ownSSSwitchAge','iraPctScheduleEnabled','iraBridgePct','iraBridgeStartAge','iraBridgeEndAge','iraPostPct','iraPostStartAge','existingAnnuityCompareEnabled','existingAnnuityTaxablePct','existingAnnuity1Title','existingAnnuity1Value','existingAnnuity1Income','existingAnnuity1StartAge','existingAnnuity2Title','existingAnnuity2Value','existingAnnuity2Income','existingAnnuity2StartAge','existingAnnuity1Owner','existingAnnuity1Payout','existingAnnuity1IncludedInIra','existingAnnuity2IncludedInIra','existingAnnuity2Owner','existingAnnuity2Payout','irmaaOptimizationMode','irmaaMaxConversionYears','irmaaSafetyBuffer','irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'];
+const allIds = ['survivorRoth84','qMode82','qFixed82','qFunds82','exempt82','qConfirm82','qEnable', 'qOwner', 'qReserve', 'qGrowth', 'qStart', 'qPercent', 'qLimit','gapPriority80','gapOrder80','extraBasis80','primaryReserve80','netBudget78','budgetRise78','strategyMasterMode','desiredIncome','incomeCola','incomeStartAge','planningHorizonAge','scenarioMode','filingStatus','deathWho','deathAge','includeTaxFundingComparison','includeLegacyValueComparison','showEffective83','showMarginal83','includeIRMAAOnComparison','includeBrokerageEstateOnComparison','includeBrokerageDetailColumns','targetBracket','taxInflation','seniorDeduction','bonusPct','premium','client1LifetimeIncomeIraFunding','client2LifetimeIncomeIraFunding','startYear','conversionYears','conversionCompletionMode','hAge','wAge','hIra','wIra','plannedIraWithdrawal','plannedIraEndAge','plannedNqWithdrawal','plannedNqStartAge','plannedNqEndAge','nqAccountValue','nqCostBasis','nqGrowthRate','nqTaxTreatment','nqCustomTaxablePct','alimonyDeduction','alimonyEndAge','cola','hSSAge','hSS','hSSTiming','hSSStartMonth','wSSAge','wSS','wSSTiming','wSSStartMonth','hCurrentIncome','hTaxableIncome','hIncomeEndAge','wCurrentIncome','wTaxableIncome','wIncomeEndAge','rentalIncomeEnabled','rentalIncomeTitle','rentalGrossIncome','rentalTaxableIncome','rentalStartAge','rentalEndAge','rentalIncomeCola','rentalIncomeOwner','rentalIncomeSurvivorPct','investmentInterestIncome','investmentOrdinaryDividends','investmentQualifiedDividends','investmentIncomeStartAge','investmentIncomeEndAge','investmentIncomeGrowth','growth','outsideAssets','desiredIncome','clientName','client1Name','client2Name','applySpousal','hFRAAge','hPIA','wPIA','wOwnSSCurrent','spousalFactor','feePct','feeType','fiaEnabled','fiaRothIncomeFunding','fiaTitle','fiaInitialIncomePayment','fiaInitialPaymentDays','fiaAnnualIncome','fiaJointIncomeStartMonth','fiaStartYear','fiaCola','fiaOwner','fiaSurvivorPct','fiaSurvivorCustom','fiaDeathBenefitHorizon','fiaProjectedResidualHorizon','widowSwitchEnabled','widowSSAnnual','widowSSStartAge','ownSSAnnualAtSwitch','ownSSSwitchAge','iraPctScheduleEnabled','iraBridgePct','iraBridgeStartAge','iraBridgeEndAge','iraPostPct','iraPostStartAge','existingAnnuityCompareEnabled','existingAnnuityTaxablePct','existingAnnuity1Title','existingAnnuity1Value','existingAnnuity1Income','existingAnnuity1StartAge','existingAnnuity2Title','existingAnnuity2Value','existingAnnuity2Income','existingAnnuity2StartAge','existingAnnuity1Owner','existingAnnuity1Payout','existingAnnuity1IncludedInIra','existingAnnuity2IncludedInIra','existingAnnuity2Owner','existingAnnuity2Payout','irmaaOptimizationMode','irmaaMaxConversionYears','irmaaSafetyBuffer','irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'];
 allIds.splice(allIds.indexOf('planningHorizonAge'), 0,
   'tieredIncomeEnabled','incomeGoalAgeOwner',
   'incomeTier1StartAge','incomeTier1EndAge','incomeTier1Amount','incomeTier1ColaEnabled','incomeTier1Cola',
@@ -2895,7 +2899,50 @@ function pdf81(doc,a){
  }
 }
 
-function buildScenario(useStrategy,suppress82=false){
+function render84(after){
+ const box=document.getElementById('switch84'),hint=document.getElementById('info84');
+ box.replaceChildren();
+ const on=document.getElementById('survivorRoth84').checked;
+ hint.textContent='Proposed strategy only. From the first survivor year, scheduled NQ sales stop. After regular income and IRA commitments, eligible Roth funds cover the gap, followed by available NQ and traditional IRA funds.';
+ if(!on)return;
+ const live=after.details.filter(r=>r.switch84);
+ if(!live.length){hint.textContent+=' No survivor year in this projection. Check joint filing, who dies first, death age and plan horizon.';return;}
+ const original=buildScenario(true,false,true),first=live[0];
+ const name=effectiveDeathWho()==='husband'?displayClient2Name():displayClient1Name();
+ const title=name+' switches to Roth first in '+projectionCalendarYear(first.year)+' at age '+first.age;
+ hint.textContent=title+'. '+hint.textContent;
+ const head=['Year','Age','Goal','NQ cash','Roth cash','MAGI','Tax before','Tax after','IRMAA before','IRMAA after','Roth end'];
+ const cost=r=>r.missing82?'Unknown':fmt2(r.irmaa);
+ const rows=live.map(r=>{
+   const b=original.details[r.year-1];
+   return [String(projectionCalendarYear(r.year)),String(r.age),...[r.incomeGoal,r.plannedNqWithdrawal+r.nqGapWithdrawal,r.taxFreeIncome+r.inheritedRothIncomeWithdrawal,r.magi82,b.tax,r.tax].map(n=>fmt2(n)),cost(b),cost(r),fmt2(r.roth)];
+ });
+ const summary='Projected survivor savings with the switch   |   Federal tax '+fmt2(original.totalTaxes-after.totalTaxes)+'   |   IRMAA '+fmt2(original.totalIRMAA-after.totalIRMAA);
+ const fallback=live.find(r=>r.nqGapWithdrawal>.005),short=live.find(r=>r.incomeGap<-.005);
+ const zero84=live.find(r=>r.incomeGoal===0);
+ const note=(zero84?'Review the income schedule. The goal is zero at age '+zero84.age+' in '+projectionCalendarYear(zero84.year)+'. ':'')+'Scheduled NQ sales stop. Eligible Roth funds cover gaps after regular income and IRA commitments. Available NQ and then IRA funds are backups.'+(fallback?' NQ backup begins in '+projectionCalendarYear(fallback.year)+'.':'')+(short?' First unfunded gap in '+projectionCalendarYear(short.year)+'.':'');
+ const legend='Before and after compare the same proposed plan with the switch off and on. Cash, MAGI and balances show the switch on. Negative savings mean higher cost. IRMAA generally reflects income two years earlier. Other taxable income can still cause surcharges. Unknown premiums are excluded.';
+ after.impact84={title,head,rows,summary,note,legend};
+ const add=(tag,msg)=>{const e=document.createElement(tag);e.textContent=msg;box.append(e);return e};
+ add('h3',title);add('p',summary).className='note';add('p',note).className='small';
+ const panel=add('div','');panel.className='ledger';panel.style.maxHeight='310px';
+ panel.innerHTML='<table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ add('p',legend).className='small';
+}
+function pdf84(doc,d){
+ for(let i=0;i<d.rows.length;i+=17){
+  doc.addPage('letter','l');doc.setTextColor(15,51,83);doc.setFont('helvetica','bold');
+  addTitle(doc,'Survivor withdrawals and Medicare',d.title);addPdfLogo(doc);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(d.summary,40,87);
+  doc.autoTable({startY:102,margin:{left:36,right:36},head:[d.head],body:d.rows.slice(i,i+17),styles:{fontSize:7.6,cellPadding:4,halign:'right'},headStyles:{fillColor:[17,54,85]},columnStyles:{4:{textColor:[0,101,75],fontStyle:'bold'}}});
+  doc.setFontSize(9);doc.setTextColor(42,61,77);doc.text(doc.splitTextToSize(d.note+' '+d.legend,702),40,doc.lastAutoTable.finalY+18);
+  addPdfFooter(doc,doc.getNumberOfPages());
+ }
+}
+
+function buildScenario(useStrategy,suppress82=false,keepOrder84=false){
+  const enabled84=useStrategy&&!keepOrder84&&document.getElementById('survivorRoth84').checked;
+
   const gift=useStrategy?qSettings():null;
   if(gift?.error)throw Error(gift.error);
   let gifts81=0;
@@ -3151,8 +3198,10 @@ function buildScenario(useStrategy,suppress82=false){
     const brokerageUnrealizedAppreciation = taxableBrokerage * Math.max(0, growth);
 
     const plannedIraWithdrawal = scheduledIraWithdrawalByAge(primaryAge, ira, plannedIraWithdrawalBase, plannedIraEndAge);
-    const plannedNqWithdrawal = (primaryAge >= plannedNqStartAge && primaryAge <= plannedNqEndAge) ? plannedNqWithdrawalBase : 0;
+    const switch84=enabled84&&deathApplied;
+    const originalNq84 = (primaryAge >= plannedNqStartAge && primaryAge <= plannedNqEndAge) ? plannedNqWithdrawalBase : 0;
 
+    const plannedNqWithdrawal = switch84?0:originalNq84;
     // Income Goal should reflect the client's actual cash-flow objective.
     // Before the formal retirement-income goal starts, an advisor-entered bridge
     // withdrawal from IRA/NQ assets is itself the income goal. This prevents the
@@ -3177,7 +3226,7 @@ function buildScenario(useStrategy,suppress82=false){
         : 0);
     const survivorIncomeNeedFactor = deathApplied ? (1 - survivorIncomeNeedReductionPct()/100) : 1;
     const retirementIncomeGoal = unreducedRetirementIncomeGoal * survivorIncomeNeedFactor;
-    const bridgeIncomeGoal = (incomeGoalTimelineAge < activeIncomeGoalStartAge) ? Math.max(0, plannedIraWithdrawal + plannedNqWithdrawal) : 0;
+    const bridgeIncomeGoal = (incomeGoalTimelineAge < activeIncomeGoalStartAge) ? Math.max(0, plannedIraWithdrawal + originalNq84) : 0;
     const desiredIncome = Math.max(retirementIncomeGoal, bridgeIncomeGoal * survivorIncomeNeedFactor);
     const alimonyDeduction = primaryAge <= alimonyEndAge ? alimonyDeductionBase : 0;
 
@@ -3259,7 +3308,7 @@ function buildScenario(useStrategy,suppress82=false){
     });
     const rmd=conversionPoolRmd+liquidTraditionalRmd+inheritedIraRmd;
     const totalRequiredRmd = rmd + annuityRmdCredit;
-    const flow81=order80||(gift?'rin':'');
+    const flow81=switch84?'rni':order80||(gift?'rin':'');
 
     // Recompute from opening balances until the RMD portion diverted to conversion tax agrees with spendable cash.
     const openingRoth80=additionalRothAccounts.map(a=>a.balance);
@@ -3279,7 +3328,7 @@ function buildScenario(useStrategy,suppress82=false){
       let usedTotal = 0;
       additionalRothAccounts.forEach((a,index)=>{
         if(remaining <= 0 || !a.incomeEnabled || !a.qualified || a.priority !== priority) return;
-        const ownerAge = a.owner === 'wife' ? wAge : hAge;
+        const ownerAge = !switch84 && a.owner === 'wife' ? wAge : hAge;
         if(ownerAge < a.incomeStartAge) return;
         const available = Math.max(0,a.balance-Math.min(a.balance,a.minimumReserve||0));
         const used = Math.min(available,remaining);
@@ -3766,7 +3815,7 @@ function buildScenario(useStrategy,suppress82=false){
       effectiveTaxRate: activeTaxableIncome > 0 ? detailTax/activeTaxableIncome : 0,
       marginalTaxRate: activeMarginalTaxRate,
       irmaa,
-      agi82:activeTaxableIncome,magi82:currentYearMAGIForIRMAA,missing82,irmaaMAGI: missing82?null:lookbackMAGI,
+      switch84,originalNq84,agi82:activeTaxableIncome,magi82:currentYearMAGIForIRMAA,missing82,irmaaMAGI: missing82?null:lookbackMAGI,
       irmaaLookbackYear: lookbackYearForIRMAA,
       totalIrmaa: irmaa,
       brokerageUnrealizedAppreciation,
@@ -3961,11 +4010,11 @@ function render78(before,after){
  document.getElementById('preview80').innerHTML=active80?'<h3>Withdrawal schedule · '+(budgetStrategy78?'Strategy':'Baseline')+'</h3><p class="small">First personal Roth draw: '+(firstDraw80?'year '+firstDraw80.year+' (age '+firstDraw80.age+')':'none projected')+'. Basis and gain are included in NQ cash.</p><div class="ledger" style="max-height:290px"><table><thead><tr>'+['Year','Age','Gross goal','NQ planned','NQ gap','Basis','Long-term gain','Roth draw','NQ left','Gross gap / surplus'].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+sample80.details.map(r=>'<tr><td>'+r.year+'</td><td>'+r.age+'</td>'+[r.incomeGoal,r.plannedNqWithdrawal,r.nqGapWithdrawal,r.nqTaxFreeWithdrawal,r.longTermGain80,r.taxFreeIncome,r.nqTotal80,r.incomeGap].map(x=>'<td>'+fmt2(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
  const start=formalIncomeGoalStartAge(),goal=Math.max(0,num('netBudget78')||0),rise=Math.max(0,num('budgetRise78')||0)/100;
  const money=n=>Math.round(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
- const head=['Year','Age','Gross cash','Regular federal tax','IRMAA','Annual net','Monthly net','Net target','Surplus / gap','Funded %','Social Security','Pension','Annuity income','Roth withdrawals','Taxable after deductions','Federal tax incl. conversion','Conversion tax','IRA','Roth','NQ gap funding','NQ planned','Basis returned','NQ taxable','NQ long-term gain included','NQ balance','Reinvested brokerage','Gross required distributions','Owner eligible RMD','QCD','RMD met by QCD','Cumulative QCD','Reserve end','Estimated AGI','Medicare MAGI','IRMAA known (1=yes)'];
+ const head=['Year','Age','Gross cash','Regular federal tax','IRMAA','Annual net','Monthly net','Net target','Surplus / gap','Funded %','Social Security','Pension','Annuity income','Roth withdrawals','Taxable after deductions','Federal tax incl. conversion','Conversion tax','IRA','Roth','NQ gap funding','NQ planned','Basis returned','NQ taxable','NQ long-term gain included','NQ balance','Reinvested brokerage','Survivor Roth switch (1=yes)','Gross required distributions','Owner eligible RMD','QCD','RMD met by QCD','Cumulative QCD','Reserve end','Estimated AGI','Medicare MAGI','IRMAA known (1=yes)'];
  const data=(budgetStrategy78?after:before).details.map(r=>{
  const net=r.grossIncome-r.cashTax78-r.irmaa;
  const target=goal&&r.budgetAge78>=start?goal*(1+rise)**(r.budgetAge78-start):null;
- return [r.year,r.age,r.grossIncome,r.cashTax78,r.missing82?null:r.irmaa,net,net/12,target,target?net-target:null,target?100*net/target:null,r.ssIncome,r.pension,r.existingAnnuityIncome+r.guaranteedLifetimeIncome,r.taxFreeIncome+r.inheritedRothIncomeWithdrawal,r.taxableIncomeAfterDeductions,r.tax,r.conversionTax,r.ira,r.roth,r.nqGapWithdrawal,r.plannedNqWithdrawal,r.nqTaxFreeWithdrawal,r.nqTaxableWithdrawal,r.longTermGain80,r.nqTotal80,r.taxableBrokerage,r.totalRequiredRmd,r.due81,r.donated82,r.qcd81,r.gifts81,r.qClosing,r.agi82,r.magi82,r.missing82?0:1];
+ return [r.year,r.age,r.grossIncome,r.cashTax78,r.missing82?null:r.irmaa,net,net/12,target,target?net-target:null,target?100*net/target:null,r.ssIncome,r.pension,r.existingAnnuityIncome+r.guaranteedLifetimeIncome,r.taxFreeIncome+r.inheritedRothIncomeWithdrawal,r.taxableIncomeAfterDeductions,r.tax,r.conversionTax,r.ira,r.roth,r.nqGapWithdrawal,r.plannedNqWithdrawal,r.nqTaxFreeWithdrawal,r.nqTaxableWithdrawal,r.longTermGain80,r.nqTotal80,r.taxableBrokerage,r.switch84?1:0,r.totalRequiredRmd,r.due81,r.donated82,r.qcd81,r.gifts81,r.qClosing,r.agi82,r.magi82,r.missing82?0:1];
  });
  const active=data.filter(a=>a[7]),first=active[0]||data[0],miss=active.filter(a=>a[8]<-0.005);
  if(!first)return;
@@ -4082,6 +4131,7 @@ function calculate(){
   const before=buildScenario(false), after=buildScenario(true); latest={before,after};
   if(q)hint.textContent='Giving starts no earlier than '+(q.date||q.year)+'. '+q.name+' • '+fmt2(q.amount)+' reserved. '+fmt2(after.convertible81)+' eligible for conversion across both clients. '+(document.getElementById('gapPriority80').value==='legacy'?'QCD plan uses eligible Roth, then IRA, then enabled NQ for gaps after planned cash and RMDs.':'');
   show81(after);
+  render84(after);
   if(q&&!q.extra&&!q.amount&&['max','fixed'].includes(q.mode))hint.textContent+=' No reserve. Only eligible RMDs can fund gifts. Select the main IRA option for earlier gifts.';
   if(q&&q.mode==='max'&&q.extra)hint.textContent+=' Maximum gifts may exhaust the main IRA.';
   if(q){after.noGift82=buildScenario(true,true);display82(after);}
@@ -4226,24 +4276,25 @@ function survivorRows(before, after, hasRothConversion=false){
   if(!has){
     return [['No survivor event entered','—','—','—']];
   }
-  const b = before.survivorSnapshotBefore || {};
-  const a = after.survivorSnapshotAfter || {};
+  const snapshotB = before.survivorSnapshotBefore || {};
+  const snapshotA = after.survivorSnapshotAfter || {};
   const bSurvivor = (before.details||[]).find(r=>r.status==='Single') || {};
   const aSurvivor = (after.details||[]).find(r=>r.status==='Single') || {};
+  const a=aSurvivor.year?aSurvivor:snapshotA,b=bSurvivor.year?bSurvivor:snapshotB;
   const reductionPct = survivorIncomeNeedReductionPct();
   return [
-    ['Year of death event', b.year || a.year || '—', b.atAge || a.atAge || '—', 'MFJ to Single transition'],
+    ['Year of death event', snapshotB.year || snapshotA.year || '—', snapshotB.atAge || snapshotA.atAge || '—', 'MFJ to Single transition'],
     ['Survivor income-need reduction', `${reductionPct.toFixed(0)}%`, `${reductionPct.toFixed(0)}%`, 'Begins in first survivor-only year'],
     ['First survivor-year income goal', fmt2(bSurvivor.incomeGoal||0), fmt2(aSurvivor.incomeGoal||0), `Reduced from ${fmt2(aSurvivor.unreducedIncomeGoal||bSurvivor.unreducedIncomeGoal||0)}`],
     ['First survivor-year income gap / surplus', fmt2(bSurvivor.incomeGap||0), fmt2(aSurvivor.incomeGap||0), 'Calculated after survivor income-need reduction'],
-    ['Taxable income in survivor transition year', fmt2(b.taxableIncome||0), fmt2(a.taxableIncome||0), 'Shows single-filer compression'],
-    ['Federal tax in survivor transition year', fmt2(b.tax||0), fmt2(a.tax||0), hasRothConversion ? 'Before vs after Roth conversion' : 'Current path vs lifetime-income strategy'],
-    ['IRMAA in survivor transition year', fmt2(b.irmaa||0), fmt2(a.irmaa||0), 'Potential Medicare shock'],
+    ['First survivor-year income before deductions', fmt2(b.taxableIncome||0), fmt2(a.taxableIncome||0), 'Shows single-filer compression'],
+    ['First survivor-year federal tax', fmt2(b.tax||0), fmt2(a.tax||0), hasRothConversion ? 'Before vs after Roth conversion' : 'Current path vs lifetime-income strategy'],
+    ['First survivor-year IRMAA', fmt2(b.irmaa||0), fmt2(a.irmaa||0), 'Potential Medicare shock'],
     ['Pension after death event', fmt2(b.pension||0), fmt2(a.pension||0), 'Reflects survivor continuation setting'],
     ['Social Security after death event', fmt2(b.ssIncome||0), fmt2(a.ssIncome||0), 'Higher benefit is carried forward'],
     ['RMD after death event', fmt2(b.rmd||0), fmt2(a.rmd||0), 'Double-RMD pressure often shows up here'],
     ['IRA after death event', fmt2(b.ira||0), fmt2(a.ira||0), hasRothConversion ? 'After strategy should reduce this materially' : 'IRA assets allocated to the annuity are no longer liquid IRA assets'],
-    ['Tax-Free assets after death event', fmt2(b.roth||0), fmt2(a.roth||0), hasRothConversion ? 'After strategy should be materially higher' : 'No Roth assets are created by this strategy']
+    ['First survivor-year Roth balance', fmt2(b.roth||0), fmt2(a.roth||0), hasRothConversion ? 'After strategy should be materially higher' : 'No Roth assets are created by this strategy']
   ];
 }
 function scenarioHasSurvivorEvent(before, after){
@@ -6044,8 +6095,9 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
       doc.setFont(undefined,'normal');
     };
     if(details.some(r=>r.missing82))writeDetailNote(notice82(after));
+    if(mode==='after'&&after.impact84)writeDetailNote(after.impact84.title+'. '+after.impact84.note);
     if(mode==='after'&&after.gift)writeDetailNote('QCD shows the full gift. Only the portion satisfying the donor RMD reduces required taxable cash. Additional gifts do not offset conversions. See the charitable giving schedule for the donor breakdown.');
-    if(mode==='after'&&document.getElementById('gapPriority80').value!=='legacy')writeDetailNote('Income Gap Funding Priority - '+document.getElementById('gapPriority80').selectedOptions[0].text+'. '+document.getElementById('help80').textContent.split('Primary NQ')[0].replaceAll('→','then'));
+    if(mode==='after'&&document.getElementById('gapPriority80').value!=='legacy')writeDetailNote((after.impact84?'Before first death - ':'Income Gap Funding Priority - ')+document.getElementById('gapPriority80').selectedOptions[0].text+'. '+document.getElementById('help80').textContent.split('Primary NQ')[0].replaceAll('→','then'));
     if(details.some(r=>r.nqGapWithdrawal>0||r.plannedNqWithdrawal>0))writeDetailNote('NQ cash = scheduled sales plus gap funding. Basis returned and taxable proceeds are components of those sales. Treatment: '+document.getElementById('nqTaxTreatment').selectedOptions[0].text+'. Long-term gains use pooled basis and preferential federal rates with qualified dividends. No capital losses, NIIT or state tax modeled.');
     if(details.some(r=>Number(r.stepUpEligibleBrokerage||0)>0)) writeDetailNote('* Roth + Brokerage Estate combines projected Roth assets with eligible NQ brokerage assets and reinvested brokerage cash, assuming a full basis adjustment at death at the planning horizon. Brokerage values overlap the separate NQ / Cash Assets column and must not be added again. This is a federal income-tax legacy illustration, not an estate-tax exemption; future earnings remain taxable. NQ annuity earnings and accounts marked taxable legacy are excluded. Confirm ownership and basis-adjustment eligibility.');
     if(details.some(r=>Number(r.annuityRmdCredit||0)>0)) writeDetailNote('* RMD Met by Annuity is already included in taxable annuity income. Own IRA RMD shows any additional required cash after linked annuity payments. Linked payments reduce the owner main IRA balance once; lifetime RMD totals include the credited portion. Contract-value growth is illustrative, not an insurer death-benefit projection.');
@@ -6097,6 +6149,7 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
   detailPages(hasRothConversion ? 'Year-by-Year Current Situation (Before Conversion)' : 'Year-by-Year Current Situation', before.details, 'before');
   detailPages(hasRothConversion ? 'Year-by-Year Thesauros Strategy (After Conversion)' : 'Year-by-Year Thesauros Planning Group Strategy', after.details, 'after');
 
+  if(after.impact84)pdf84(doc,after.impact84);
   if(after.gift){pdf81(doc,after);pdf82(doc,after);}
   if(scenarioHasSurvivorEvent(before, after)){
   // Survivor comparison page
@@ -6349,7 +6402,7 @@ function applyPlannerClientCase(clientCase){
   setPensionRowsFromSave(clientCase.pensions);
   setBasicFieldValues({
     projectionStartYear: PROJECTION_BASE_TAX_YEAR, hBirthDate: '', wBirthDate: '',
-    qMode82:'rmd',qFixed82:10000,qFunds82:'reserve',qConfirm82:'no',exempt82:0,
+    survivorRoth84:false, qMode82:'rmd',qFixed82:10000,qFunds82:'reserve',qConfirm82:'no',exempt82:0,
     irmaaMagiTwoYearsPrior:'',irmaaMagiPriorYear:'',
     qEnable:'off',qOwner:'husband',qReserve:'100000',qGrowth:'6',qStart:'70.5',qPercent:'100',qLimit:'111000',
     gapPriority80:'legacy',gapOrder80:'nir',extraBasis80:'0',primaryReserve80:'0',
