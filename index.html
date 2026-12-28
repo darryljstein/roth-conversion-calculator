@@ -300,7 +300,7 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
 #nae79 tr{break-inside:avoid}#nMetrics{grid-template-columns:repeat(4,1fr)}#nMetrics b{font-size:12pt}
 }
 </style>
-<div id="choose79" class="card"><div class="field"><label for="route79">V81 · Conversion strategy</label><select id="route79" onchange="calculate()"><option value="standard">Traditional Roth Conversion Strategy</option><option value="nae">NAE Conversion Strategy</option></select></div></div>
+<div id="choose79" class="card"><div class="field"><label for="route79">V83 · Conversion strategy</label><select id="route79" onchange="calculate()"><option value="standard">Traditional Roth Conversion Strategy</option><option value="nae">NAE Conversion Strategy</option></select></div></div>
 <section hidden id="nae79">
 <div class="card noPrint"><h2 class="section-title">NAE Conversion Strategy</h2>
 <p class="small">Model one fully pre-tax IRA annuity for Client 1. Household details, projection dates and tax settings below are shared. Only the inputs shown here drive this illustration. Enter annual amounts in dollars.</p>
@@ -436,17 +436,21 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
 
         <div class="account-panel" style="border:2px solid #b49452;margin:15px 0">
 <div class="account-panel-title">Qualified Charitable Distributions (QCDs)</div>
-<div class="field"><label for="qEnable">Charitable IRA reserve · proposed strategy</label><select id="qEnable"><option value="off">Off</option><option value="on">On – reserve IRA funds and donate RMDs</option></select></div>
+<div class="field"><label for="qEnable">Charitable IRA reserve · proposed strategy</label><select id="qEnable"><option value="off">Off</option><option value="on">On – model qualified charitable gifts</option></select></div>
 <div id="qFields" style="display:none">
 <p class="small">Enter full balances in Client Bio. The reserve comes out of the selected owner's IRA automatically. Do not also add it under Additional Accounts.</p>
 <div class="inputs-grid">
 <div class="field"><label for="qOwner">IRA owner</label><select id="qOwner"><option value="husband">Client 1</option><option value="wife">Client 2</option></select></div>
 <div class="field"><label for="qReserve">Reserve today ($)</label><input id="qReserve" type="number" min="0" step="any" value="100000"></div>
 <div class="field"><label for="qGrowth">Reserve annual growth (%)</label><input id="qGrowth" type="number" min="0" max="100" step="any" value="6"></div>
-<div class="field"><label for="qStart">First giving age</label><input id="qStart" type="number" min="71" max="120" value="75"></div>
-<div class="field"><label for="qPercent">Owner's eligible RMD to charity (%)</label><input id="qPercent" type="number" min="0" max="100" step="any" value="100"></div>
-<div class="field"><label for="qLimit">Annual QCD cap ($)</label><input id="qLimit" type="number" min="0" max="111000" step="any" value="111000"></div>
-</div><p class="small">RMD years only. Includes the selected owner's other modeled traditional IRA RMDs. Excludes spouse, inherited accounts and amounts paid as annuity income. The 2026 cap is held flat. Lower it for other gifts or eligibility adjustments.</p>
+<div class="field"><label for="qStart">First giving age (70.5 = 70½)</label><input id="qStart" type="number" min="70.5" max="120" step="0.5" value="70.5"></div>
+<div class="field"><label for="qMode82">QCD method</label><select id="qMode82"><option value="fixed">Fixed annual amount</option><option value="rmd" selected>100% of eligible RMD</option><option value="max">Maximum allowable QCD</option><option value="partial">Custom percentage of RMD</option></select></div>
+<div class="field"><label for="qFixed82">Annual gift ($)</label><input id="qFixed82" type="number" min="0" step="any" value="10000"></div>
+<div class="field"><label for="qPercent">Eligible RMD percentage</label><input id="qPercent" type="number" min="0" max="100" step="any" value="100"></div>
+<div class="field"><label for="qFunds82">Gifts above the owner's RMD</label><select id="qFunds82"><option value="reserve">Use reserve only</option><option value="ira">Use reserve, then owner's main IRA</option></select></div>
+<div class="field"><label for="qLimit">Optional lower annual limit ($)</label><input id="qLimit" type="number" min="0" step="any" placeholder="Use statutory limit"></div>
+<div class="field"><label for="qConfirm82">Without DOB, age 70½ reached in the year turning 70?</label><select id="qConfirm82"><option value="no">Unconfirmed – wait until the following year</option><option value="yes">Yes – confirmed January to June birthday</option></select></div>
+</div><p class="small">Enter the donor’s date of birth below for exact eligibility. Gifts are modeled after the eligible date, with no first-year proration. The RMD method waits for RMDs. Fixed and maximum gifts may deplete the selected funds before conversions. Annual limits are $111,000 for 2026 and $114,000 for 2027, held level thereafter. Use a lower limit for reduced eligibility or gifts elsewhere.</p>
 <div id="qHint" class="note" role="status"></div></div></div>
 <div class="client-box-grid">
           <div class="client-box">
@@ -747,8 +751,9 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
                   </div>
                   <div class="field"><label>Max Conversion Stretch Years</label><input id="irmaaMaxConversionYears" type="number" value="15" min="1" max="25" step="1" /></div>
                   <div class="field"><label>IRMAA Safety Buffer</label><input id="irmaaSafetyBuffer" type="number" value="1000" min="0" step="100" /></div>
-                  <div class="field"><label>IRMAA MAGI - 2 Years Before Projection</label><input id="irmaaMagiTwoYearsPrior" type="number" value="0" min="0" step="1000" /><div class="mode-help">Used for Year 1 Medicare IRMAA. Enter the actual MAGI from two calendar years before the first projection year.</div></div>
-                  <div class="field"><label>IRMAA MAGI - 1 Year Before Projection</label><input id="irmaaMagiPriorYear" type="number" value="0" min="0" step="1000" /><div class="mode-help">Used for Year 2 Medicare IRMAA. Enter the actual MAGI from the calendar year immediately before the first projection year.</div></div>
+                  <div class="field"><label for="exempt82">Annual tax-exempt interest for Medicare MAGI ($)</label><input id="exempt82" type="number" value="0" min="0" step="any"><div class="mode-help">Include all tax-exempt interest once. Assumed constant. Prior MAGI must already include it.</div></div>
+<div class="field"><label>IRMAA MAGI - 2 Years Before Projection</label><input id="irmaaMagiTwoYearsPrior" type="number" placeholder="Unknown" min="0" step="1000" /><div class="mode-help">Used for Year 1 Medicare IRMAA. Enter the actual MAGI from two calendar years before the first projection year.</div></div>
+                  <div class="field"><label>IRMAA MAGI - 1 Year Before Projection</label><input id="irmaaMagiPriorYear" type="number" placeholder="Unknown" min="0" step="1000" /><div class="mode-help">Used for Year 2 Medicare IRMAA. Enter the actual MAGI from the calendar year immediately before the first projection year.</div></div>
                   <div class="field"><label>UHNW Optimization Mode</label>
                     <select id="uhnwOptimizationMode">
                       <option value="off" selected>Off</option>
@@ -903,7 +908,9 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
         </div>
         <div class="field" style="margin-top:12px;"><label>Conversion Tax Funding Method</label><select id="taxFundingMethod"><option value="conversion" selected>Deduct Conversion Taxes from Roth Conversion</option><option value="rmdFirst">Use RMD First; Deduct Any Shortfall from Conversion</option><option value="outside">Pay Taxes from Outside Assets</option></select><div class="mode-help">An RMD cannot be converted to Roth. Under RMD First, the RMD cash pays conversion taxes first; only any remaining conversion-tax shortfall reduces the amount credited to Roth.</div></div>
         <div class="checkbox-row"><input id="includeLegacyValueComparison" type="checkbox" checked /><label for="includeLegacyValueComparison">Include Legacy Value Comparison page in PDF report</label></div>
-        <div class="checkbox-row"><input id="includeTaxRatesOnComparison" type="checkbox" /><label for="includeTaxRatesOnComparison">Include effective and marginal tax rates on Comparison page</label></div>
+        <div class="small" style="margin-top:12px"><b>Federal tax rates</b> · Income and Asset Summary and Comparison Summary</div>
+        <div class="checkbox-row"><input id="showEffective83" type="checkbox"><label for="showEffective83">Effective Federal Tax Rate</label></div>
+        <div class="checkbox-row"><input id="showMarginal83" type="checkbox"><label for="showMarginal83">Marginal Federal Bracket</label></div>
         <div class="checkbox-row"><input id="includeBrokerageEstateOnComparison" type="checkbox" /><label for="includeBrokerageEstateOnComparison">Show Brokerage Estate and Combined Roth + Brokerage Estate lines on Comparison page</label></div>
         <div class="checkbox-row"><input id="includeIRMAAOnComparison" type="checkbox" /><label for="includeIRMAAOnComparison">Show IRMAA on Comparison Summary and include it in Estimated Net Benefit</label></div>
         <div class="checkbox-row"><input id="includeBrokerageDetailColumns" type="checkbox" /><label for="includeBrokerageDetailColumns">Include surplus/excess reinvested, unrealized appreciation, and brokerage value columns</label></div>
@@ -995,7 +1002,7 @@ body.nae .container,#nae79 .card{max-width:none;width:100%;padding:0;margin:0;bo
 </style>
 <h2 class="section-title">Income &amp; Portfolio Summary · V79</h2>
 <div class="btn-row"><button type="button" class="primary" onclick="budgetStrategy78=!budgetStrategy78;calculate()" id="swap78">Show baseline</button><button type="button" class="gold" onclick="calculate();export78()">Export income CSV</button></div>
-<div id="qResult"></div><div id="preview80"></div><div id="ledger78"></div>
+<div class="note" id="warn82"></div><div id="qResult"></div><div id="preview80"></div><div id="ledger78"></div>
 <p class="small">Net cash assumes regular federal tax and modeled IRMAA come from household cash. Gross cash already excludes RMD dollars used for conversion tax. Remaining conversion tax is funded separately. State taxes and other Medicare costs are excluded.</p>
 <p class="small">Set the annual net target in the income inputs. It starts at the first goal age and rises with net spending inflation, including through survivor years. This comparison does not change withdrawals or portfolio balances. The original projections still reinvest gross income above the gross goal and may overstate savings if taxes come from income.</p>
 </div><div class="card">
@@ -1249,7 +1256,7 @@ function incomeGoalAssumptionText(){
     : `${incomeGoalSummaryText()}.`;
 }
 const DISCLAIMER = `The following calculations are made available as self-help tools for independent use. Thesauros Planning Group does not guarantee applicability to any individual circumstances. Thesauros Planning Group encourages you to seek personal guidance from qualified professionals regarding all personal finance issues. This analysis is based solely on the information you provide. The results presented by this calculator are hypothetical and for illustrative purposes, and do not represent the current or future performance of any specific financial product. No guarantees are made as to the accuracy of any projection. All financial products carry a degree of risk, and past performance is not a guarantee of future results. Generally, the greater the return, the greater the risk. This calculator does not reflect any possible taxes. It also does not reflect fees, expenses and charges that may be associated with a financial product holding the savings. Intellectual Property of Thesauros Planning Group: "Unauthorized duplication, distribution, or reproduction of this work in any form is strictly prohibited and will result in legal consequences".`;
-const ENGINE_VERSION = 'V81.0';
+const ENGINE_VERSION = 'V83.0';
 
 function handleClientTranscriptUpload(event){
   const file = event?.target?.files?.[0];
@@ -2281,7 +2288,8 @@ function safeCalculate(){
   }
 }
 
-const allIds = ['qEnable', 'qOwner', 'qReserve', 'qGrowth', 'qStart', 'qPercent', 'qLimit','gapPriority80','gapOrder80','extraBasis80','primaryReserve80','netBudget78','budgetRise78','strategyMasterMode','desiredIncome','incomeCola','incomeStartAge','planningHorizonAge','scenarioMode','filingStatus','deathWho','deathAge','includeTaxFundingComparison','includeLegacyValueComparison','includeTaxRatesOnComparison','includeIRMAAOnComparison','includeBrokerageEstateOnComparison','includeBrokerageDetailColumns','targetBracket','taxInflation','seniorDeduction','bonusPct','premium','client1LifetimeIncomeIraFunding','client2LifetimeIncomeIraFunding','startYear','conversionYears','conversionCompletionMode','hAge','wAge','hIra','wIra','plannedIraWithdrawal','plannedIraEndAge','plannedNqWithdrawal','plannedNqStartAge','plannedNqEndAge','nqAccountValue','nqCostBasis','nqGrowthRate','nqTaxTreatment','nqCustomTaxablePct','alimonyDeduction','alimonyEndAge','cola','hSSAge','hSS','hSSTiming','hSSStartMonth','wSSAge','wSS','wSSTiming','wSSStartMonth','hCurrentIncome','hTaxableIncome','hIncomeEndAge','wCurrentIncome','wTaxableIncome','wIncomeEndAge','rentalIncomeEnabled','rentalIncomeTitle','rentalGrossIncome','rentalTaxableIncome','rentalStartAge','rentalEndAge','rentalIncomeCola','rentalIncomeOwner','rentalIncomeSurvivorPct','investmentInterestIncome','investmentOrdinaryDividends','investmentQualifiedDividends','investmentIncomeStartAge','investmentIncomeEndAge','investmentIncomeGrowth','growth','outsideAssets','desiredIncome','clientName','client1Name','client2Name','applySpousal','hFRAAge','hPIA','wPIA','wOwnSSCurrent','spousalFactor','feePct','feeType','fiaEnabled','fiaRothIncomeFunding','fiaTitle','fiaInitialIncomePayment','fiaInitialPaymentDays','fiaAnnualIncome','fiaJointIncomeStartMonth','fiaStartYear','fiaCola','fiaOwner','fiaSurvivorPct','fiaSurvivorCustom','fiaDeathBenefitHorizon','fiaProjectedResidualHorizon','widowSwitchEnabled','widowSSAnnual','widowSSStartAge','ownSSAnnualAtSwitch','ownSSSwitchAge','iraPctScheduleEnabled','iraBridgePct','iraBridgeStartAge','iraBridgeEndAge','iraPostPct','iraPostStartAge','existingAnnuityCompareEnabled','existingAnnuityTaxablePct','existingAnnuity1Title','existingAnnuity1Value','existingAnnuity1Income','existingAnnuity1StartAge','existingAnnuity2Title','existingAnnuity2Value','existingAnnuity2Income','existingAnnuity2StartAge','existingAnnuity1Owner','existingAnnuity1Payout','existingAnnuity1IncludedInIra','existingAnnuity2IncludedInIra','existingAnnuity2Owner','existingAnnuity2Payout','irmaaOptimizationMode','irmaaMaxConversionYears','irmaaSafetyBuffer','irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'];
+function rate83(kind){return document.getElementById('show'+kind+'83').checked;}
+const allIds = ['qMode82','qFixed82','qFunds82','exempt82','qConfirm82','qEnable', 'qOwner', 'qReserve', 'qGrowth', 'qStart', 'qPercent', 'qLimit','gapPriority80','gapOrder80','extraBasis80','primaryReserve80','netBudget78','budgetRise78','strategyMasterMode','desiredIncome','incomeCola','incomeStartAge','planningHorizonAge','scenarioMode','filingStatus','deathWho','deathAge','includeTaxFundingComparison','includeLegacyValueComparison','showEffective83','showMarginal83','includeIRMAAOnComparison','includeBrokerageEstateOnComparison','includeBrokerageDetailColumns','targetBracket','taxInflation','seniorDeduction','bonusPct','premium','client1LifetimeIncomeIraFunding','client2LifetimeIncomeIraFunding','startYear','conversionYears','conversionCompletionMode','hAge','wAge','hIra','wIra','plannedIraWithdrawal','plannedIraEndAge','plannedNqWithdrawal','plannedNqStartAge','plannedNqEndAge','nqAccountValue','nqCostBasis','nqGrowthRate','nqTaxTreatment','nqCustomTaxablePct','alimonyDeduction','alimonyEndAge','cola','hSSAge','hSS','hSSTiming','hSSStartMonth','wSSAge','wSS','wSSTiming','wSSStartMonth','hCurrentIncome','hTaxableIncome','hIncomeEndAge','wCurrentIncome','wTaxableIncome','wIncomeEndAge','rentalIncomeEnabled','rentalIncomeTitle','rentalGrossIncome','rentalTaxableIncome','rentalStartAge','rentalEndAge','rentalIncomeCola','rentalIncomeOwner','rentalIncomeSurvivorPct','investmentInterestIncome','investmentOrdinaryDividends','investmentQualifiedDividends','investmentIncomeStartAge','investmentIncomeEndAge','investmentIncomeGrowth','growth','outsideAssets','desiredIncome','clientName','client1Name','client2Name','applySpousal','hFRAAge','hPIA','wPIA','wOwnSSCurrent','spousalFactor','feePct','feeType','fiaEnabled','fiaRothIncomeFunding','fiaTitle','fiaInitialIncomePayment','fiaInitialPaymentDays','fiaAnnualIncome','fiaJointIncomeStartMonth','fiaStartYear','fiaCola','fiaOwner','fiaSurvivorPct','fiaSurvivorCustom','fiaDeathBenefitHorizon','fiaProjectedResidualHorizon','widowSwitchEnabled','widowSSAnnual','widowSSStartAge','ownSSAnnualAtSwitch','ownSSSwitchAge','iraPctScheduleEnabled','iraBridgePct','iraBridgeStartAge','iraBridgeEndAge','iraPostPct','iraPostStartAge','existingAnnuityCompareEnabled','existingAnnuityTaxablePct','existingAnnuity1Title','existingAnnuity1Value','existingAnnuity1Income','existingAnnuity1StartAge','existingAnnuity2Title','existingAnnuity2Value','existingAnnuity2Income','existingAnnuity2StartAge','existingAnnuity1Owner','existingAnnuity1Payout','existingAnnuity1IncludedInIra','existingAnnuity2IncludedInIra','existingAnnuity2Owner','existingAnnuity2Payout','irmaaOptimizationMode','irmaaMaxConversionYears','irmaaSafetyBuffer','irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'];
 allIds.splice(allIds.indexOf('planningHorizonAge'), 0,
   'tieredIncomeEnabled','incomeGoalAgeOwner',
   'incomeTier1StartAge','incomeTier1EndAge','incomeTier1Amount','incomeTier1ColaEnabled','incomeTier1Cola',
@@ -2324,39 +2332,19 @@ function medicarePartBEnrolleeCount(status,hAge,wAge,hPartBStartAge,wPartBStartA
   const client2Enrolled = wStart > 0 && Number(wAge) >= wStart;
   return (client1Enrolled ? 1 : 0) + (client2Enrolled ? 1 : 0);
 }
-function calcIRMAA(magi,status,hAge,wAge,year=1,hPartBStartAge=65,wPartBStartAge=65){
-  const enrolleeCount = medicarePartBEnrolleeCount(status,hAge,wAge,hPartBStartAge,wPartBStartAge);
-  if(enrolleeCount === 0) return 0;
-
-  // IRMAA brackets inflate annually using the Tax Bracket Inflation field.
-  // Default is 2.6% when the field is blank.
-  const factor = Math.pow(1 + taxBracketInflationRate(), projectionCalendarYear(year) - PROJECTION_BASE_TAX_YEAR);
-
-  if(status === 'MFJ'){
-    const coveredShare = enrolleeCount / 2;
-    if(magi <= 218000 * factor) return 0;
-    if(magi <= 274000 * factor) return 3583.20 * coveredShare;
-    if(magi <= 342000 * factor) return 5319.60 * coveredShare;
-    if(magi <= 410000 * factor) return 7054.80 * coveredShare;
-    if(magi <= 750000 * factor) return 8790.00 * coveredShare;
-    return 9370.80 * coveredShare;
-  }
-
-  if(magi <= 109000 * factor) return 0;
-  if(magi <= 137000 * factor) return 3583.20;
-  if(magi <= 171000 * factor) return 5319.60;
-  if(magi <= 205000 * factor) return 7054.80;
-  if(magi <= 500000 * factor) return 8790.00;
-  return 9370.80;
+function tiers82(status,year){
+ const y=projectionCalendarYear(year),joint=status==='MFJ',f=(1+taxBracketInflationRate())**Math.max(0,y-2027);
+ const levels=(y===2026?[109000,137000,171000,205000]:[112000,141000,177000,212000]).map(n=>Math.round(n*f)*(joint?2:1));
+ return {levels,top:joint?750000:500000,rates:y===2026?[0,95.7,240.4,385,529.6,578]:[0,99.1,249.1,399,548.9,598.8]};
 }
-function irmaaThresholdForMode(status, year=1, mode='avoid'){
-  const factor = Math.pow(1 + taxBracketInflationRate(), projectionCalendarYear(year) - PROJECTION_BASE_TAX_YEAR);
-  if(status === 'MFJ'){
-    if(mode === 'limit1') return 274000 * factor;
-    return 218000 * factor;
-  }
-  if(mode === 'limit1') return 137000 * factor;
-  return 109000 * factor;
+function calcIRMAA(magi,status,hAge,wAge,year=1,hPartBStartAge=65,wPartBStartAge=65,returnStatus=status){
+ const n=medicarePartBEnrolleeCount(status,hAge,wAge,hPartBStartAge,wPartBStartAge);
+ const {levels,top,rates}=tiers82(returnStatus,year);
+ const index=magi>=top?5:levels.filter(t=>magi>t).length;
+ return Math.round(n*12*rates[index]*100)/100;
+}
+function irmaaThresholdForMode(status,year=1,mode='avoid'){
+ return tiers82(status,year).levels[mode==='limit1'?1:0];
 }
 function conversionRoomUnderIncomeCap(ssIncome, taxableNonSSBeforeConversion, currentStatus, cap, maxRoom){
   let lo = 0;
@@ -2820,6 +2808,35 @@ function effectivePremiumBonusPctLabel(){
   return (effectivePremiumBonusRate() * 100).toFixed(1) + '%';
 }
 
+function notice82(a){
+ const miss=a.details.filter(r=>r.missing82).map(r=>projectionCalendarYear(r.year));
+ return (miss.length?'Unknown Medicare surcharges for '+miss.join(', ')+'. Enter MAGI for '+miss.map(y=>y-2).join(', ')+'. Totals and net income exclude unknown charges. ':'')+'IRMAA assumes Parts B and D. After 2027, lower thresholds follow tax inflation and surcharges stay at 2027 levels.';
+}
+function impact82(a){
+ const ref=a.noGift82;
+ const head=['Tax year','QCD','AGI without','AGI with','MAGI with','Premium year','IRMAA without','IRMAA with','Savings'];
+ const rows=a.details.map((r,k)=>{
+  const base=ref.details[k],later=a.details[k+2],other=ref.details[k+2],year=projectionCalendarYear(r.year);
+  return [String(year),fmt2(r.donated82),fmt2(base.agi82),fmt2(r.agi82),fmt2(r.magi82),String(year+2),...(later?[other.irmaa,later.irmaa,other.irmaa-later.irmaa].map(n=>fmt2(n)):['-','-','-'])];
+ });
+ return {head,rows,summary:'Projected IRMAA without gifts '+fmt2(ref.totalIRMAA)+'   |   With gifts '+fmt2(a.totalIRMAA)+'   |   Savings '+fmt2(ref.totalIRMAA-a.totalIRMAA),
+ note:'Same reserve and settings in both runs. Conversions and gap withdrawals recalculate. Gifts above RMD do not offset unrelated income. Medicare MAGI includes entered tax-exempt interest. Dashes indicate years beyond the horizon. '+notice82(a)};
+}
+function display82(a){
+ const box=document.getElementById('qResult'),d=impact82(a);
+ box.insertAdjacentHTML('beforeend','<h3>QCD impact on projected AGI and IRMAA</h3><p><b>'+d.summary+'</b></p><div class="ledger" style="max-height:330px"><table><thead><tr>'+d.head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="small">'+d.note+'</p>');
+}
+function pdf82(doc,a){
+ const d=impact82(a);
+ for(let i=0;i<d.rows.length;i+=18){
+  doc.addPage('letter','l');doc.setTextColor(15,51,83);doc.setFont('helvetica','bold');
+  addTitle(doc,'QCD impact on AGI and Medicare','Each income year is paired with its typical Medicare premium year two years later.');addPdfLogo(doc);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(d.summary,40,88);
+  doc.autoTable({startY:102,head:[d.head],body:d.rows.slice(i,i+18),styles:{fontSize:8,cellPadding:4,halign:'right'},headStyles:{fillColor:[17,54,85]},margin:{left:40,right:40}});
+  doc.setFontSize(9);doc.setTextColor(42,61,77);doc.text(doc.splitTextToSize(d.note,705),40,doc.lastAutoTable.finalY+17);addPdfFooter(doc,doc.getNumberOfPages());
+ }
+}
+
 function qSettings(){
  const el=id=>document.getElementById(id);
  if(el('qEnable').value!=='on')return null;
@@ -2827,20 +2844,31 @@ function qSettings(){
  const name=second?displayClient2Name():displayClient1Name();
  if(getStrategyMasterMode()!=='rothOnly')return {error:'Choose Roth Conversion Only in Master Strategy Mode or turn off the charitable reserve.'};
  if(second&&el('filingStatus').value!=='MFJ')return {error:'Select Client 1 for an individual plan.'};
- if(['qReserve','qGrowth','qStart','qPercent','qLimit'].some(id=>!el(id).value||!el(id).validity.valid))return {error:'Check the QCD inputs. Use a whole starting age of at least 71 and a cap up to $111,000.'};
- if(!(amount>0&&amount<=num(second?'wIra':'hIra')))return {error:'Enter a positive reserve within the selected owner’s full IRA balance.'};
- return {owner,second,name,amount,start:num('qStart'),pct:num('qPercent'),growth:num('qGrowth'),limit:num('qLimit')};
+ const mode=el('qMode82').value,extra=el('qFunds82').value==='ira';
+ if(['qReserve','qGrowth','qStart',...(mode==='partial'?['qPercent']:mode==='fixed'?['qFixed82']:[])].some(id=>!el(id).value||!el(id).validity.valid)||!el('qLimit').validity.valid)return {error:'Check gift settings. Start at 70.5 or later in half-year increments.'};
+ if(amount>num(second?'wIra':'hIra'))return {error:'Reserve exceeds the donor’s IRA.'};
+ const start=num('qStart'),birth=clientBirthDate(second?'wAge':'hAge'),months=Math.round(start*12);
+ let date='',year=projectionStartYear()-Math.floor(num(second?'wAge':'hAge'))+Math.floor(start)+(start%1&&el('qConfirm82').value!=='yes'?1:0);
+ if(birth){
+  const month=birth.getUTCMonth()+months, y=birth.getUTCFullYear();
+  const target=new Date(Date.UTC(y,month,Math.min(birth.getUTCDate(),new Date(Date.UTC(y,month+1,0)).getUTCDate())));
+  date=target.toISOString().slice(0,10);year=target.getUTCFullYear();
+ }
+ const fixed=num('qFixed82'),pct=mode==='partial'?num('qPercent'):100;
+ const label=mode==='fixed'?fmt2(fixed)+' annually':mode==='max'?'Maximum QCD':pct+'% of eligible RMD';
+ return {owner,second,name,amount,start,pct,growth:num('qGrowth'),limit:el('qLimit').value===''?Infinity:num('qLimit'),mode,extra,fixed,label,year,date};
 }
 function schedule81(a){
- const q=a.gift,rows=a.details.filter(r=>r.ownerAge81!==null&&r.ownerAge81>=q.start);
- const first=rows.find(r=>r.qcd81>0);
- const note=first?'First gift at age '+first.ownerAge81+' of '+fmt2(first.qcd81)+'.':'No gifts projected. Check RMD timing, owner survival and limits.';
+ const q=a.gift,rows=a.details.filter(r=>r.ownerAge81!==null&&projectionCalendarYear(r.year)>=q.year);
+ const first=rows.find(r=>r.donated82>0);
+ const note=first?'First gift in '+projectionCalendarYear(first.year)+' of '+fmt2(first.donated82)+'.':'No gifts projected. Check RMD timing, owner survival and limits.';
  return {
- note,headers:['Year','Age','Opening reserve','Owner RMD','To charity','Owner RMD left','Gifts to date','Closing reserve'],
- rows:rows.map(r=>[String(projectionCalendarYear(r.year)),String(r.ownerAge81),...[r.qOpening,r.due81,r.qcd81,Math.max(0,r.due81-r.qcd81),r.gifts81,r.qClosing].map(v=>fmt2(v))]),
- intro:q.name+'  |  '+fmt2(q.amount)+' reserved at '+q.growth+'% growth  |  '+q.pct+'% of eligible RMD from age '+q.start,
- limits:'Assumes fully taxable IRA funds sent directly to eligible charities. The annual cap stays at '+fmt2(q.limit)+'. Gifts satisfy RMDs and are excluded from household cash and taxable income. No second charitable deduction is modeled.',
- scope:'Owner RMD includes all modeled traditional IRA cash RMDs for this donor, including those outside the reserve. Spousal, inherited and annuity-paid amounts are excluded. Gifts stop after the donor’s modeled death. The remaining IRA follows the survivor assumptions.'
+ note,headers:['Year','Age','Opening reserve','Owner RMD','To charity','RMD met','Owner RMD left','Gifts to date','Closing reserve'],
+ rows:rows.map(r=>[String(projectionCalendarYear(r.year)),String(r.ownerAge81),...[r.qOpening,r.due81,r.donated82,r.qcd81,Math.max(0,r.due81-r.qcd81),r.gifts81,r.qClosing].map(v=>fmt2(v))]),
+ intro:q.name+'  |  '+fmt2(q.amount)+' reserve at '+q.growth+'%  |  '+q.label+' from '+(q.date||q.year),
+ limits:'Assumes eligible pre-tax IRA funds paid directly to eligible charities. Annual ceiling $111,000 in 2026 and $114,000 from 2027 (held flat)'+(Number.isFinite(q.limit)?', further limited to '+fmt2(q.limit):'')+'. No separate deduction. Only the RMD portion displaces required taxable income.',
+ scope:'Owner RMD excludes spouse, inherited and annuity-paid amounts. Extra gifts draw from '+(q.extra?'the reserve and then the main IRA':'the reserve only')+' before conversions. Giving stops after the donor dies.'+(rows.some(r=>r.target82>r.donated82+.005)?' At least one requested gift is limited by funds or caps.':'')
+
  };
 }
 function show81(a){
@@ -2867,7 +2895,7 @@ function pdf81(doc,a){
  }
 }
 
-function buildScenario(useStrategy){
+function buildScenario(useStrategy,suppress82=false){
   const gift=useStrategy?qSettings():null;
   if(gift?.error)throw Error(gift.error);
   let gifts81=0;
@@ -3186,8 +3214,18 @@ function buildScenario(useStrategy){
     const second81=gift?.second&&!deathApplied;
     const ownerAge81=second81?wAge:hAge;
     const due81=alive81?(second81?client2Rmd:client1Rmd)+liquidTraditionalAccounts.reduce((x,a,k)=>x+(a.owner===gift.owner?liquidTraditionalRmdByAccount[k]:0),0):0;
-    const qcd81=alive81&&ownerAge81>=gift.start?Math.min(gift.limit,due81*gift.pct/100):0;
-    gifts81+=qcd81;
+    const giftYear82=projectionCalendarYear(year);
+    const cap82=gift?Math.min(gift.limit,giftYear82===2026?111000:114000):0;
+    const target82=!suppress82&&alive81&&giftYear82>=gift.year?(gift.mode==='fixed'?gift.fixed:gift.mode==='max'?cap82:due81*gift.pct/100):0;
+    const requested82=Math.min(target82,cap82);
+    const qcd81=Math.min(due81,requested82);
+    const extraNeed82=Math.max(0,requested82-qcd81);
+    const reserveExtra82=gift?Math.min(extraNeed82,Math.max(0,reserve81.balance-liquidTraditionalRmdByAccount.at(-1))):0;
+    const mainExtra82=gift?.extra?Math.min(extraNeed82-reserveExtra82,Math.max(0,second81?client2IraBalance-client2Rmd:client1IraBalance-client1Rmd)):0;
+    if(second81)client2IraBalance-=mainExtra82;else client1IraBalance-=mainExtra82;
+    ira=client1IraBalance+client2IraBalance;
+    const donated82=qcd81+reserveExtra82+mainExtra82;
+    gifts81+=donated82;
     const calendarYear = projectionCalendarYear(year);
     let inheritedIraRmd = 0;
     let inheritedRothDistribution = 0;
@@ -3452,9 +3490,9 @@ function buildScenario(useStrategy){
         // IRMAA room, or UHNW annual cap.
         conversion = Math.max(0, Math.min(convertibleBalance, scheduledConversion));
       } else {
-        if(irmaaOptimizationActive && medicarePartBEnrolleeCount(currentStatus,hAge,wAge,hPartBStartAge,wPartBStartAge) > 0){
+        if(irmaaOptimizationActive && medicarePartBEnrolleeCount(currentStatus,hAge+2,wAge+2,hPartBStartAge,wPartBStartAge) > 0){
           const irmaaBuffer = Math.max(0, num('irmaaSafetyBuffer'));
-          const irmaaCap = Math.max(0, irmaaThresholdForMode(currentStatus, year, irmaaOptimizationMode) - irmaaBuffer);
+          const irmaaCap = Math.max(0, irmaaThresholdForMode(currentStatus, year+2, irmaaOptimizationMode) - irmaaBuffer - Math.max(0,num("exempt82")));
           const irmaaRoom = conversionRoomUnderIncomeCap(ssIncome, taxableNonSSBeforeConversion, currentStatus, irmaaCap, bracketRoom);
           conversionRoom = Math.min(bracketRoom, irmaaRoom);
         }
@@ -3512,25 +3550,13 @@ function buildScenario(useStrategy){
     const activeMarginalTaxRate = marginalTaxRate(activeTaxableIncome, activeTaxCfg);
     if(year===1) year1MarginalTaxRate=activeMarginalTaxRate;
 
-    const currentYearMAGIForIRMAA = taxableBaseAfterConversion;
-    let lookbackMAGI;
-    let lookbackYearForIRMAA;
-    if(year === 1){
-      const entered = num('irmaaMagiTwoYearsPrior');
-      lookbackMAGI = entered > 0 ? entered : currentYearMAGIForIRMAA;
-      lookbackYearForIRMAA = -1;
-    } else if(year === 2){
-      const entered = num('irmaaMagiPriorYear');
-      lookbackMAGI = entered > 0 ? entered : currentYearMAGIForIRMAA;
-      lookbackYearForIRMAA = 0;
-    } else {
-      lookbackMAGI = irmaaMagiHistory[year - 3] ?? currentYearMAGIForIRMAA;
-      lookbackYearForIRMAA = year - 2;
-    }
-    // Use the surcharge schedule applicable to the Medicare year being displayed,
-    // while sourcing MAGI from the proper two-calendar-year lookback.
-    irmaa = calcIRMAA(lookbackMAGI, currentStatus, hAge, wAge, year, hPartBStartAge, wPartBStartAge);
-    irmaaMagiHistory.push(currentYearMAGIForIRMAA);
+    const currentYearMAGIForIRMAA = activeTaxableIncome+Math.max(0,num('exempt82'));
+    const prior82=year<=2?document.getElementById(year===1?'irmaaMagiTwoYearsPrior':'irmaaMagiPriorYear'):null;
+    const missing82=!!prior82&&prior82.value===''&&medicarePartBEnrolleeCount(currentStatus,hAge,wAge,hPartBStartAge,wPartBStartAge)>0;
+    const lookbackYearForIRMAA=year-2;
+    const lookbackMAGI=prior82?Number(prior82.value):irmaaMagiHistory[year-3].magi;
+    irmaa=missing82?0:calcIRMAA(lookbackMAGI,currentStatus,hAge,wAge,year,hPartBStartAge,wPartBStartAge,prior82?filingStart:irmaaMagiHistory[year-3].status);
+    irmaaMagiHistory.push({magi:currentYearMAGIForIRMAA,status:currentStatus});
 
     const effectiveFeeRate = year <= feeYears ? annualFeeRate : 0;
     const convertedRothGrowthRate = convertedRothGrowthForYear(year,conversionFinishedYear);
@@ -3637,7 +3663,7 @@ function buildScenario(useStrategy){
     if(liquidTraditionalAccounts.length){
       liquidTraditionalAccounts.forEach((a,index)=>{
         const accountRmd = Math.max(0,liquidTraditionalRmdByAccount[index]||0);
-        a.balance = Math.max(0,a.balance-accountRmd) * (1+a.growthPct/100);
+        a.balance = Math.max(0,a.balance-accountRmd-(a===reserve81?reserveExtra82:0)) * (1+a.growthPct/100);
       });
     }
     const liquidTraditionalIra = liquidTraditionalAccounts.reduce((s,a)=>s+a.balance,0);
@@ -3681,7 +3707,7 @@ function buildScenario(useStrategy){
       incomeGap: displayedIncome - desiredIncome,
       iraWithdrawal,
       nonRmdIraWithdrawal: Math.max(0, iraWithdrawal - (rmd-qcd81)),
-      qcd81, gifts81, due81, ownerAge81:alive81?ownerAge81:null, qClosing:reserve81?.balance||0, qOpening:gift?((details.at(-1)?.qClosing)??gift.amount):0,
+      donated82,target82,cap82,reserveExtra82,mainExtra82,qcd81, gifts81, due81, ownerAge81:alive81?ownerAge81:null, qClosing:reserve81?.balance||0, qOpening:gift?((details.at(-1)?.qClosing)??gift.amount):0,
       plannedIraWithdrawal,
       plannedNqWithdrawal: nqUsed,
       nqGapWithdrawal,
@@ -3740,7 +3766,7 @@ function buildScenario(useStrategy){
       effectiveTaxRate: activeTaxableIncome > 0 ? detailTax/activeTaxableIncome : 0,
       marginalTaxRate: activeMarginalTaxRate,
       irmaa,
-      irmaaMAGI: lookbackMAGI,
+      agi82:activeTaxableIncome,magi82:currentYearMAGIForIRMAA,missing82,irmaaMAGI: missing82?null:lookbackMAGI,
       irmaaLookbackYear: lookbackYearForIRMAA,
       totalIrmaa: irmaa,
       brokerageUnrealizedAppreciation,
@@ -3877,17 +3903,18 @@ function fillMetricTable(id,scenario,pairedScenario){
     }
   };
   addMoneyRow(`Total Federal Taxes by Age ${planningHorizonAge()}`,scenario.totalTaxes,pairedScenario?.totalTaxes);
-  if(document.getElementById('includeTaxRatesOnComparison')?.checked){
-    rows.push(
-      [`Lifetime Effective Federal Tax Rate on Taxable Income`,fmtPct(scenario.lifetimeEffectiveTaxRate)],
-      [`Year 1 Marginal Federal Tax Rate`,fmtPct(scenario.year1MarginalTaxRate)]
-    );
-  }
+  if(rate83("Effective"))rows.push([`Lifetime Effective Federal Tax Rate on Taxable Income`,fmtPct(scenario.lifetimeEffectiveTaxRate)]);
+  if(rate83("Marginal"))rows.push([`Year 1 Marginal Federal Tax Rate`,fmtPct(scenario.year1MarginalTaxRate)]);
+
+
+
+
+
   addMoneyRow(`Total Tax-Free Roth Withdrawals by Age ${planningHorizonAge()}`,scenario.totalTaxFreeIncome,pairedScenario?.totalTaxFreeIncome);
   addMoneyRow(`Total Guaranteed Tax-Free Income by Age ${planningHorizonAge()}`,scenario.totalGuaranteedTaxFreeIncome,pairedScenario?.totalGuaranteedTaxFreeIncome);
   addMoneyRow(`Total RMDs by Age ${planningHorizonAge()}`,scenario.totalRMDs,pairedScenario?.totalRMDs);
   if(document.getElementById('includeIRMAAOnComparison')?.checked){
-    addMoneyRow(`Total IRMAA by Age ${planningHorizonAge()}`,scenario.totalIRMAA,pairedScenario?.totalIRMAA);
+    addMoneyRow(`${['irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'].some(id=>document.getElementById(id).value==='')?'IRMAA (excl. unknown years)':'Total IRMAA'} by Age ${planningHorizonAge()}`,scenario.totalIRMAA,pairedScenario?.totalIRMAA);
   }
   if(document.getElementById('includeBrokerageDetailColumns')?.checked){
     addMoneyRow(`Remaining Traditional IRA and Taxable Brokerage Assets at Age ${planningHorizonAge()}`,scenario.taxableEstate,pairedScenario?.taxableEstate);
@@ -3934,18 +3961,18 @@ function render78(before,after){
  document.getElementById('preview80').innerHTML=active80?'<h3>Withdrawal schedule · '+(budgetStrategy78?'Strategy':'Baseline')+'</h3><p class="small">First personal Roth draw: '+(firstDraw80?'year '+firstDraw80.year+' (age '+firstDraw80.age+')':'none projected')+'. Basis and gain are included in NQ cash.</p><div class="ledger" style="max-height:290px"><table><thead><tr>'+['Year','Age','Gross goal','NQ planned','NQ gap','Basis','Long-term gain','Roth draw','NQ left','Gross gap / surplus'].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+sample80.details.map(r=>'<tr><td>'+r.year+'</td><td>'+r.age+'</td>'+[r.incomeGoal,r.plannedNqWithdrawal,r.nqGapWithdrawal,r.nqTaxFreeWithdrawal,r.longTermGain80,r.taxFreeIncome,r.nqTotal80,r.incomeGap].map(x=>'<td>'+fmt2(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
  const start=formalIncomeGoalStartAge(),goal=Math.max(0,num('netBudget78')||0),rise=Math.max(0,num('budgetRise78')||0)/100;
  const money=n=>Math.round(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
- const head=['Year','Age','Gross cash','Regular federal tax','IRMAA','Annual net','Monthly net','Net target','Surplus / gap','Funded %','Social Security','Pension','Annuity income','Roth withdrawals','Taxable after deductions','Federal tax incl. conversion','Conversion tax','IRA','Roth','NQ gap funding','NQ planned','Basis returned','NQ taxable','NQ long-term gain included','NQ balance','Reinvested brokerage','Gross required distributions','Owner eligible RMD','QCD','Cumulative QCD','Reserve end'];
+ const head=['Year','Age','Gross cash','Regular federal tax','IRMAA','Annual net','Monthly net','Net target','Surplus / gap','Funded %','Social Security','Pension','Annuity income','Roth withdrawals','Taxable after deductions','Federal tax incl. conversion','Conversion tax','IRA','Roth','NQ gap funding','NQ planned','Basis returned','NQ taxable','NQ long-term gain included','NQ balance','Reinvested brokerage','Gross required distributions','Owner eligible RMD','QCD','RMD met by QCD','Cumulative QCD','Reserve end','Estimated AGI','Medicare MAGI','IRMAA known (1=yes)'];
  const data=(budgetStrategy78?after:before).details.map(r=>{
  const net=r.grossIncome-r.cashTax78-r.irmaa;
  const target=goal&&r.budgetAge78>=start?goal*(1+rise)**(r.budgetAge78-start):null;
- return [r.year,r.age,r.grossIncome,r.cashTax78,r.irmaa,net,net/12,target,target?net-target:null,target?100*net/target:null,r.ssIncome,r.pension,r.existingAnnuityIncome+r.guaranteedLifetimeIncome,r.taxFreeIncome+r.inheritedRothIncomeWithdrawal,r.taxableIncomeAfterDeductions,r.tax,r.conversionTax,r.ira,r.roth,r.nqGapWithdrawal,r.plannedNqWithdrawal,r.nqTaxFreeWithdrawal,r.nqTaxableWithdrawal,r.longTermGain80,r.nqTotal80,r.taxableBrokerage,r.totalRequiredRmd,r.due81,r.qcd81,r.gifts81,r.qClosing];
+ return [r.year,r.age,r.grossIncome,r.cashTax78,r.missing82?null:r.irmaa,net,net/12,target,target?net-target:null,target?100*net/target:null,r.ssIncome,r.pension,r.existingAnnuityIncome+r.guaranteedLifetimeIncome,r.taxFreeIncome+r.inheritedRothIncomeWithdrawal,r.taxableIncomeAfterDeductions,r.tax,r.conversionTax,r.ira,r.roth,r.nqGapWithdrawal,r.plannedNqWithdrawal,r.nqTaxFreeWithdrawal,r.nqTaxableWithdrawal,r.longTermGain80,r.nqTotal80,r.taxableBrokerage,r.totalRequiredRmd,r.due81,r.donated82,r.qcd81,r.gifts81,r.qClosing,r.agi82,r.magi82,r.missing82?0:1];
  });
  const active=data.filter(a=>a[7]),first=active[0]||data[0],miss=active.filter(a=>a[8]<-0.005);
  if(!first)return;
  const label=budgetStrategy78?'Strategy':'Baseline';
  document.getElementById('swap78').textContent=budgetStrategy78?'Show baseline':'Show strategy';
  const cards=[['Scenario',label],['Year '+first[0]+' monthly net',money(first[6])],['First shortfall',miss.length?'Year '+miss[0][0]:active.length?'None':'No active target'],['Years on target',active.length?(active.length-miss.length)+' of '+active.length:'—']];
- document.getElementById('ledger78').innerHTML='<div class="metrics">'+cards.map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')+'</div><div class="ledger"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+data.map(row=>'<tr>'+row.map((v,i)=>'<td style="'+(i===8&&v!==null?'font-weight:bold;color:'+(v<0?'#ad3325':'#057256'):'')+'">'+(v===null?'—':i<2?v:i===9?v.toFixed(1)+'%':money(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ document.getElementById('ledger78').innerHTML='<div class="metrics">'+cards.map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')+'</div><div class="ledger"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+data.map(row=>'<tr>'+row.map((v,i)=>'<td style="'+(i===8&&v!==null?'font-weight:bold;color:'+(v<0?'#ad3325':'#057256'):'')+'">'+(v===null?(i===4?'Unknown':'—'):i<2?v:i===row.length-1?(v?'Yes':'No'):i===9?v.toFixed(1)+'%':money(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  csv78=[['Scenario',...head],...data.map(row=>[label,...row.map((v,i)=>v===null?'':i===1?'Age '+v:i===0?v:v.toFixed(2))])].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
 }
 function export78(){
@@ -4045,14 +4072,21 @@ function calculate(){
   refreshClientDisplay();
   refreshClientProjectionAges();
   renderLogoPreview();
+  const method82=document.getElementById('qMode82').value;
+  for(const [id,on] of Object.entries({qFixed82:method82==='fixed',qPercent:method82==='partial',qFunds82:['fixed','max'].includes(method82),qConfirm82:!clientBirthDate(document.getElementById('qOwner').value==='wife'?'wAge':'hAge')}))document.getElementById(id).parentElement.style.display=on?'':'none';
   const q=qSettings();
   document.getElementById('qFields').style.display=q?'block':'none';
   const hint=document.getElementById('qHint');
   hint.textContent=q?.error||'';
   if(q?.error){latest=null;document.getElementById('qResult').textContent=q.error;throw Error(q.error)}
   const before=buildScenario(false), after=buildScenario(true); latest={before,after};
-  if(q)hint.textContent=q.name+' • '+fmt2(q.amount)+' reserved. '+fmt2(after.convertible81)+' eligible for conversion across both clients. '+(document.getElementById('gapPriority80').value==='legacy'?'QCD plan uses eligible Roth, then IRA, then enabled NQ for gaps after planned cash and RMDs.':'');
+  if(q)hint.textContent='Giving starts no earlier than '+(q.date||q.year)+'. '+q.name+' • '+fmt2(q.amount)+' reserved. '+fmt2(after.convertible81)+' eligible for conversion across both clients. '+(document.getElementById('gapPriority80').value==='legacy'?'QCD plan uses eligible Roth, then IRA, then enabled NQ for gaps after planned cash and RMDs.':'');
   show81(after);
+  if(q&&!q.extra&&!q.amount&&['max','fixed'].includes(q.mode))hint.textContent+=' No reserve. Only eligible RMDs can fund gifts. Select the main IRA option for earlier gifts.';
+  if(q&&q.mode==='max'&&q.extra)hint.textContent+=' Maximum gifts may exhaust the main IRA.';
+  if(q){after.noGift82=buildScenario(true,true);display82(after);}
+  const warning82=document.getElementById('warn82');
+  warning82.textContent=notice82(after)+((forceConversionCompletionActive()||conversionMethod()==='manual')&&document.getElementById('irmaaOptimizationMode').value!=='off'?' Manual or forced conversion settings override IRMAA limits.':'');
   const manualReview=document.getElementById('manualConversionReview');
   if(manualReview && conversionMethod()==='manual'){
     const reviewRows=(after.details||[]).filter(row=>row.year<=Math.min(10,Math.max(1,Math.floor(num('conversionYears')||1))));
@@ -4490,14 +4524,14 @@ function tableConfigFromDetails(details, mode='before'){
   const showInheritedIraRmd = reportColumnHasMoney(rowsData, ['inheritedIraRmd']);
   const showOwnIraRmd = showInheritedIraRmd || rowsData.some(r => ownIraRmd(r) > 0.004);
   const rmdHeaders = [];
-  const withGift=rowsData.some(r=>r.qcd81>0);
+  const withGift=rowsData.some(r=>r.donated82>0);
   if(showOwnIraRmd) rmdHeaders.push(withGift?'OWN RMD\nGROSS':'Own IRA\nRMD');
   if(withGift)rmdHeaders.push('QCD TO\nCHARITY','OWN RMD\nAFTER QCD');
   if(showInheritedIraRmd) rmdHeaders.push('Inherited\nIRA RMD');
   const rmdValues = r => {
     const values = [];
     if(showOwnIraRmd) values.push(fmt2(ownIraRmd(r)));
-    if(withGift)values.push(fmt2(r.qcd81),fmt2(Math.max(0,ownIraRmd(r)-r.qcd81)));
+    if(withGift)values.push(fmt2(r.donated82),fmt2(Math.max(0,ownIraRmd(r)-r.qcd81)));
     if(showInheritedIraRmd) values.push(fmt2(r.inheritedIraRmd || 0));
     return values;
   };
@@ -4534,7 +4568,7 @@ function tableConfigFromDetails(details, mode='before'){
     if(showNqBasis80) cols.push('NQ BASIS\nRETURNED');
     if(showNqTax80) cols.push(label80);
     if(showNqGapWithdrawal) cols.push('NQ CASH\nGAP FUNDING');
-    const showIRMAA = reportColumnHasMoney(rowsData, ['irmaa']);
+    const showIRMAA = rowsData.some(r=>r.missing82)||reportColumnHasMoney(rowsData, ['irmaa']);
     const showExcessRmd = !!document.getElementById('includeBrokerageDetailColumns')?.checked
       && reportColumnHasMoney(rowsData, ['excessRmdReinvested','taxableBrokerage','brokerageUnrealizedAppreciation']);
     cols.push('Income\nGoal','Gap /\nSurplus','GROSS TAXABLE\nINCOME','FEDERAL TAXABLE\nAFTER DEDUCTIONS','Taxes');
@@ -4564,7 +4598,7 @@ function tableConfigFromDetails(details, mode='before'){
       if(showNqTax80) row.push(fmt2(r.nqTaxableWithdrawal||0));
       if(showNqGapWithdrawal) row.push(fmt2(r.nqGapWithdrawal||0));
       row.push(fmt2(r.incomeGoal ?? r.grossIncome), fmt2(r.incomeGap || 0), fmt2(r.taxableIncome), fmt2(r.taxableIncomeAfterDeductions||0), fmt2(r.tax));
-      if(showIRMAA) row.push(fmt2(r.irmaa));
+      if(showIRMAA) row.push(r.missing82?"Unknown":fmt2(r.irmaa));
       row.push(fmt2(showLiquidTraditionalIra ? (r.conversionEligibleIra||0) : r.ira));
       if(showLiquidTraditionalIra) row.push(fmt2(r.liquidTraditionalIra||0));
       if(showExcessRmd) row.push(fmt2(r.excessRmdReinvested||0), fmt2(r.brokerageUnrealizedAppreciation||0), fmt2(r.taxableBrokerage||0));
@@ -4586,7 +4620,7 @@ function tableConfigFromDetails(details, mode='before'){
   const showTaxDeductedFromConversion = reportColumnHasMoney(rowsData, ['conversionTaxDeductedFromConversion']);
   const showTaxFreeNqBasis = reportColumnHasMoney(rowsData, ['nqTaxFreeWithdrawal']);
   const showTaxFreeEstate = reportColumnHasMoney(rowsData, ['roth']);
-  const showIRMAA = reportColumnHasMoney(rowsData, ['irmaa']);
+  const showIRMAA = rowsData.some(r=>r.missing82)||reportColumnHasMoney(rowsData, ['irmaa']);
   const showSurplusReinvestment = !!document.getElementById('includeBrokerageDetailColumns')?.checked
     && reportColumnHasMoney(rowsData, ['surplusIncomeReinvested','taxableBrokerage','brokerageUnrealizedAppreciation']);
   const showExistingAnnuityIncome = rowsData.some(r => Math.abs(Number(r.existingAnnuityIncome || 0)) > 0.004);
@@ -4657,7 +4691,7 @@ function tableConfigFromDetails(details, mode='before'){
     if(showExistingRothIncome) row.push(fmt2(r.existingRothIncomeWithdrawal||0));
     if(showConvertedRothIncome) row.push(fmt2(r.convertedRothIncomeWithdrawal||0));
     row.push(fmt2(r.incomeGoal ?? r.grossIncome), fmt2(r.taxableIncome), fmt2(r.taxableIncomeAfterDeductions||0), fmt2(r.tax), fmt2(r.grossIncome || 0));
-    if(showIRMAA) row.push(fmt2(r.irmaa));
+    if(showIRMAA) row.push(r.missing82?"Unknown":fmt2(r.irmaa));
     if(showSurplusReinvestment) row.push(fmt2(r.surplusIncomeReinvested||0),fmt2(r.brokerageUnrealizedAppreciation||0),fmt2(r.taxableBrokerage||0));
     if(showAdditionalAssets) row.push(fmt2(r.additionalRoth||0));
     if(showLiquidTraditionalIra) row.push(fmt2(r.liquidTraditionalIra||0));
@@ -5160,22 +5194,26 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
     const federalTax = Math.max(0, Number(row?.tax || 0));
     return federalTaxableIncome > 0 ? federalTax / federalTaxableIncome : 0;
   };
+  const marginal83=rate83('Marginal'), effective83=rate83('Effective');
+  const columns83=row=>row.filter((_,i)=>i<3||(i===3?marginal83:effective83));
+  const width83=690/(3+Number(marginal83)+Number(effective83));
   doc.setFont(undefined,'bold'); doc.setFontSize(13); doc.setTextColor(11,58,111); doc.text(`Modeled Federal Tax Position at Age ${comparisonAgeLabel}`,44,nextSummaryY);
   doc.autoTable({
     startY:nextSummaryY+10,
-    head:[['Scenario','Gross Income','Federal Taxable Income After Deductions','Marginal Federal Bracket','Effective Federal Tax Rate']],
+    head:[columns83(['Scenario','Gross Income','Federal Taxable Income After Deductions','Marginal Federal Bracket','Effective Federal Tax Rate'])],
     body:[
-      ['Current Situation',fmt2(beforeRmdAge.grossIncome||beforeRmdAge.income||0),fmt2(beforeRmdAge.taxableIncomeAfterDeductions||0),fmtPct(beforeRmdAge.marginalTaxRate||0),fmtPct(effectiveTaxRateForRow(beforeRmdAge))],
-      ['Proposed Strategy',fmt2(afterRmdAge.grossIncome||afterRmdAge.income||0),fmt2(afterRmdAge.taxableIncomeAfterDeductions||0),fmtPct(afterRmdAge.marginalTaxRate||0),fmtPct(effectiveTaxRateForRow(afterRmdAge))]
+      columns83(['Current Situation',fmt2(beforeRmdAge.grossIncome||beforeRmdAge.income||0),fmt2(beforeRmdAge.taxableIncomeAfterDeductions||0),fmtPct(beforeRmdAge.marginalTaxRate||0),fmtPct(effectiveTaxRateForRow(beforeRmdAge))]),
+      columns83(['Proposed Strategy',fmt2(afterRmdAge.grossIncome||afterRmdAge.income||0),fmt2(afterRmdAge.taxableIncomeAfterDeductions||0),fmtPct(afterRmdAge.marginalTaxRate||0),fmtPct(effectiveTaxRateForRow(afterRmdAge))])
     ],
     styles:{fontSize:8.3,cellPadding:3.25,overflow:'linebreak'},
     headStyles:{fillColor:[11,58,111],textColor:255,fontStyle:'bold'},
     alternateRowStyles:{fillColor:[245,247,250]},
-    columnStyles:{0:{cellWidth:145,fontStyle:'bold'},1:{cellWidth:120,halign:'center'},2:{cellWidth:165,halign:'center'},3:{cellWidth:130,halign:'center'},4:{cellWidth:130,halign:'center'}},
+    columnStyles:Object.fromEntries(columns83([0,1,2,3,4]).map((_,i)=>[i,{cellWidth:width83,halign:i?'center':'left',fontStyle:i?'normal':'bold'}])),
     margin:{left:44,right:44}
   });
   doc.setFont(undefined,'normal'); doc.setFontSize(8); doc.setTextColor(90,90,90);
-  doc.text(doc.splitTextToSize(`Federal taxable income is shown after the modeled standard, age-65+, and other entered deductions at age ${comparisonAgeLabel}. The marginal bracket is the rate applied to the last dollars of taxable income. The effective rate is estimated federal tax divided by federal taxable income after deductions. Both reflect Social Security taxation, RMDs, and Roth conversions. State income tax is not modeled.`,680),44,doc.lastAutoTable.finalY+14);
+  const taxNote83=[`Federal taxable income is shown after modeled deductions at age ${comparisonAgeLabel}.`,marginal83?'The marginal bracket is based on the last dollar of modeled taxable income.':'',effective83?'The effective rate is estimated federal tax divided by federal taxable income after deductions.':'','State income tax is not modeled.'].filter(Boolean).join(' ');
+  doc.text(doc.splitTextToSize(taxNote83,680),44,doc.lastAutoTable.finalY+14);
   addPdfFooter(doc,doc.getNumberOfPages());
 
   const approvedClientGoals = collectApprovedClientGoals();
@@ -5216,7 +5254,7 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
     ['Recommended Strategy', 'Tax-efficient Roth conversion strategy with bracket-aware conversion controls'],
     ['Conversion Window', `Starts Year ${Math.max(1,Math.floor(num('startYear')||1))}; scheduled over ${activeConversionYearsDisplay()} years`],
     ['Annual Conversion Method', conversionMethodLabel()],
-    ...(after.gift?[[ 'Charitable IRA reserve',fmt2(after.gift.amount)+' included in assets. '+after.gift.pct+'% of eligible RMD from age '+after.gift.start]]:[]),
+    ...(after.gift?[[ 'Charitable IRA reserve',fmt2(after.gift.amount)+' included in assets. '+after.gift.label+' from '+(after.gift.date||after.gift.year)]]:[]),
     ['IRA Protected During Conversion', protectIraDuringConversionEnabled() ? 'Yes - mandatory RMDs only' : 'No - IRA may fund income gaps'],
     ['Conversion Completion Mode', conversionCompletionModeLabel()],
     ['IRMAA Optimization', irmaaOptimizationLabel()],
@@ -5491,7 +5529,7 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
     ] : [])
   ];
   if(includeIRMAAComparison){
-    comparisonRows.splice(4,0,[`Total IRMAA by Age ${planningHorizonAge()}`, before.totalIRMAA, after.totalIRMAA, before.totalIRMAA - after.totalIRMAA, true]);
+    comparisonRows.splice(4,0,[`${['irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'].some(id=>document.getElementById(id).value==='')?'IRMAA (excl. unknown years)':'Total IRMAA'} by Age ${planningHorizonAge()}`, before.totalIRMAA, after.totalIRMAA, before.totalIRMAA - after.totalIRMAA, true]);
   }
   if(document.getElementById('includeBrokerageDetailColumns')?.checked){
     const legacyInsertIndex = comparisonRows.findIndex(r => String(r[0]).startsWith('Tax-Exempt Municipal Bond Estate'));
@@ -5503,16 +5541,17 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
   const visibleComparisonRows = comparisonRows.filter(r => r.slice(1,4).some(value => Math.abs(Number(value || 0)) > 0.004));
   const comparisonBody = visibleComparisonRows.map(r => [r[0], fmt2(r[1]), fmt2(r[2]), fmt2(r[3]) + (hasRothConversion && r[4] === true ? '*' : '')]);
   const comparisonImpactSigns = visibleComparisonRows.map(r => Number(r[3] || 0));
-  if(document.getElementById('includeTaxRatesOnComparison')?.checked){
-    comparisonBody.splice(1,0,
-      ['Lifetime Effective Federal Tax Rate on Taxable Income',fmtPct(before.lifetimeEffectiveTaxRate),fmtPct(after.lifetimeEffectiveTaxRate),`${((before.lifetimeEffectiveTaxRate-after.lifetimeEffectiveTaxRate)*100).toFixed(2)} pts`],
-      [`Marginal Federal Tax Rate at Age ${comparisonAgeLabel}`,fmtPct(beforeRmdAge.marginalTaxRate||0),fmtPct(afterRmdAge.marginalTaxRate||0),`${(((beforeRmdAge.marginalTaxRate||0)-(afterRmdAge.marginalTaxRate||0))*100).toFixed(2)} pts`]
-    );
-    comparisonImpactSigns.splice(1,0,
-      Number(before.lifetimeEffectiveTaxRate || 0) - Number(after.lifetimeEffectiveTaxRate || 0),
-      Number(beforeRmdAge.marginalTaxRate || 0) - Number(afterRmdAge.marginalTaxRate || 0)
-    );
-  }
+  if(rate83("Marginal")){comparisonBody.splice(1,0,[`Marginal Federal Tax Rate at Age ${comparisonAgeLabel}`,fmtPct(beforeRmdAge.marginalTaxRate||0),fmtPct(afterRmdAge.marginalTaxRate||0),`${(((beforeRmdAge.marginalTaxRate||0)-(afterRmdAge.marginalTaxRate||0))*100).toFixed(2)} pts`]);comparisonImpactSigns.splice(1,0,Number(beforeRmdAge.marginalTaxRate || 0) - Number(afterRmdAge.marginalTaxRate || 0));}
+  if(rate83("Effective")){comparisonBody.splice(1,0,['Lifetime Effective Federal Tax Rate on Taxable Income',fmtPct(before.lifetimeEffectiveTaxRate),fmtPct(after.lifetimeEffectiveTaxRate),`${((before.lifetimeEffectiveTaxRate-after.lifetimeEffectiveTaxRate)*100).toFixed(2)} pts`]);comparisonImpactSigns.splice(1,0,Number(before.lifetimeEffectiveTaxRate || 0) - Number(after.lifetimeEffectiveTaxRate || 0));}
+
+
+
+
+
+
+
+
+
   doc.autoTable({
     startY:78,
     head:[[
@@ -5762,7 +5801,7 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
       [`Total Federal Taxes by Age ${planningHorizonAge()}`, conversionTaxScenario.totalTaxes, outsideTaxScenario.totalTaxes, conversionTaxScenario.totalTaxes - outsideTaxScenario.totalTaxes],
       [`Total Tax-Free Roth Withdrawals by Age ${planningHorizonAge()}`, conversionTaxScenario.totalTaxFreeIncome, outsideTaxScenario.totalTaxFreeIncome, outsideTaxScenario.totalTaxFreeIncome - conversionTaxScenario.totalTaxFreeIncome],
       [`Total RMDs by Age ${planningHorizonAge()}`, conversionTaxScenario.totalRMDs, outsideTaxScenario.totalRMDs, conversionTaxScenario.totalRMDs - outsideTaxScenario.totalRMDs],
-      [`Total IRMAA by Age ${planningHorizonAge()}`, conversionTaxScenario.totalIRMAA, outsideTaxScenario.totalIRMAA, conversionTaxScenario.totalIRMAA - outsideTaxScenario.totalIRMAA],
+      [`${['irmaaMagiTwoYearsPrior','irmaaMagiPriorYear'].some(id=>document.getElementById(id).value==='')?'IRMAA (excl. unknown years)':'Total IRMAA'} by Age ${planningHorizonAge()}`, conversionTaxScenario.totalIRMAA, outsideTaxScenario.totalIRMAA, conversionTaxScenario.totalIRMAA - outsideTaxScenario.totalIRMAA],
       [`Remaining Traditional IRA and Taxable Brokerage Assets at Age ${planningHorizonAge()}`, conversionTaxScenario.taxableEstate, outsideTaxScenario.taxableEstate, conversionTaxScenario.taxableEstate - outsideTaxScenario.taxableEstate],
       [`Tax-Free Estate by Age ${planningHorizonAge()}`, conversionTaxScenario.taxFreeEstate, outsideTaxScenario.taxFreeEstate, outsideTaxScenario.taxFreeEstate - conversionTaxScenario.taxFreeEstate]
     ];
@@ -5854,7 +5893,7 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
   doc.addPage();
   addTitle(doc,'Assumptions and Calculation Transparency','This page explains where the tax-free estate and timeline results come from.');
   addPdfLogo(doc);
-  const transparencyText = doc.splitTextToSize(`${getStrategyMasterMode && getStrategyMasterMode()==='rothOnly' ? 'Master Strategy Mode is Roth Conversion Only, so Premium Finance inputs are ignored and the conversion base comes from the entered IRA balances. ' : (getStrategyMasterMode && getStrategyMasterMode()==='fiaIncome' ? 'Master Strategy Mode is FIA / Income Strategy, so premium and bonus inputs drive the illustrated funding base. ' : 'Master Strategy Mode is Hybrid, so both IRA conversion and FIA / income modules may affect the report. ')}Tax-Free Estate is the projected Roth-side ending value at the selected planning horizon. Roth + Brokerage Estate combines projected Roth assets with eligible NQ brokerage assets and reinvested brokerage cash, assuming a full basis adjustment at death at the planning horizon. Brokerage values overlap the separate NQ / Cash Assets column and must not be added again. This is a federal income-tax legacy illustration, not an estate-tax exemption; future earnings remain taxable. NQ annuity earnings and accounts marked taxable legacy are excluded. Confirm ownership and basis-adjustment eligibility. ${incomeGoalAssumptionText()} If an IRA or NQ bridge withdrawal is entered before that age, the Year-by-Year report treats that scheduled bridge withdrawal as the interim Income Goal, then switches to the formal retirement income goal once it begins. ${getInheritedIraAccounts().map(inheritedIraDistributionNote).join(' ')} This run tracks all entered pensions separately, including taxable and tax-free amounts, pension-specific COLA, pension start timing, partial-year proration, survivor continuation, taxable Social Security calculated separately from user-entered non-SS taxable income, and an alimony or other deduction of ${fmt2(num('alimonyDeduction'))} through age ${Math.floor(num('alimonyEndAge')||72)}. Tax brackets, IRMAA brackets, the standard deduction, and the entered 65+ deduction of ${fmt2(num('seniorDeduction'))} per eligible person are all indexed upward by ${num('taxInflation').toFixed(1)}% annually. Each spouse's IRA balance, birth-year RMD age, and annual required distribution are modeled separately; one spouse reaching RMD age does not trigger an RMD from the other spouse's IRA. Clients born in 1960 or later use age 75. When income exceeds the entered retirement income goal, the excess is reinvested into a brokerage account. Brokerage growth is modeled as unrealized appreciation: it remains invested, compounds the account value, and is excluded from gross income, taxable income, taxes, and IRMAA. IRMAA brackets are inflated annually using the Tax Bracket Inflation field, defaulting to 2.6%, and IRMAA surcharges use the entered pre-projection MAGI for Years 1 and 2, then use the proper projected MAGI from two calendar years earlier beginning in Year 3. The run starts with a premium of ${fmt2(after.premium)} and a one-time upfront bonus of ${Number(after.bonusPct || 0).toFixed(1)}% (${fmt2(after.bonus)}), which creates a beginning value of ${fmt2(after.beginning)}. If Additional Account Funds are entered as Roth, each Roth account is modeled on the Before side at its entered value and own growth rate without bonus, and on the Strategy side with its own bonus percentage and growth rate. The year-by-year pages show Additional Account Assets separately for transparency, while the comparison page separates Roth assets under Tax-Free Estate and municipal bonds under Tax-Exempt Municipal Bond Estate. The Before year-by-year report now separates taxable existing annuity rider income from pension income, so clients can see the taxable FIA/rider income being replaced. The Milestone Summary now breaks Total Tax-Free Assets into Existing Roth Component plus Converted Roth Component so the total can be verified without double-counting. ${rothGrowthAssumptionText(after)} The displayed ${feeLabel()} is applied for the first 10 years only. Additional Roth conversions are added across the entered ${after.yearsToComplete}-year planning window beginning in Year ${Math.max(1,Math.floor(num('startYear')||1))}. Conversion completion mode is ${conversionCompletionModeLabel()}. ${forceConversionCompletionActive() ? 'Forced Completion Mode converts the remaining eligible IRA balance evenly over the remaining selected window and overrides bracket, IRMAA, and UHNW annual caps so the conversion targets completion by the selected year.' : 'Each active conversion year is capped by the selected During Conversion Target Bracket after applying inflation-adjusted bracket ceilings, the standard deduction, and the entered additional 65+ deduction, while still trying to stay on schedule. If IRMAA-aware optimization is enabled, the conversion cap is further limited by the selected IRMAA rule and the conversion may stretch longer instead of forcing income into an IRMAA surcharge year.'} The After Conversion Target Bracket is shown separately to illustrate the intended post-conversion tax environment once the conversion window is complete. The IRA is reduced by the gross conversion before year-end growth, and the Roth receives only the gross conversion or net conversion depending on the tax payment source. Pension income follows each pension's assigned owner and survivor continuation rule if a death event is entered. UHNW Optimization Mode, when enabled or automatically detected, separates IRA tax exposure from non-qualified/outside assets that may receive a basis step-up, and flags conversions that increase taxes, IRMAA, or reduce step-up-adjusted legacy value. ${after.applySpousal ? `Client 2 spousal Social Security modeling is enabled, so once Client 1 reaches age ${after.hFRAAge.toFixed(1)}, Client 2 is modeled at their own reduced annual benefit plus a reduced spousal excess equal to ((50% of Client 1 PIA minus Client 2 PIA) × ${(after.spousalFactor*100).toFixed(0)}%). ` : ''}If a death event is entered, the survivor shifts from married filing jointly to single and retains the higher Social Security benefit.`, 520);
+  const transparencyText = doc.splitTextToSize(`${getStrategyMasterMode && getStrategyMasterMode()==='rothOnly' ? 'Master Strategy Mode is Roth Conversion Only, so Premium Finance inputs are ignored and the conversion base comes from the entered IRA balances. ' : (getStrategyMasterMode && getStrategyMasterMode()==='fiaIncome' ? 'Master Strategy Mode is FIA / Income Strategy, so premium and bonus inputs drive the illustrated funding base. ' : 'Master Strategy Mode is Hybrid, so both IRA conversion and FIA / income modules may affect the report. ')}Tax-Free Estate is the projected Roth-side ending value at the selected planning horizon. Roth + Brokerage Estate combines projected Roth assets with eligible NQ brokerage assets and reinvested brokerage cash, assuming a full basis adjustment at death at the planning horizon. Brokerage values overlap the separate NQ / Cash Assets column and must not be added again. This is a federal income-tax legacy illustration, not an estate-tax exemption; future earnings remain taxable. NQ annuity earnings and accounts marked taxable legacy are excluded. Confirm ownership and basis-adjustment eligibility. ${incomeGoalAssumptionText()} If an IRA or NQ bridge withdrawal is entered before that age, the Year-by-Year report treats that scheduled bridge withdrawal as the interim Income Goal, then switches to the formal retirement income goal once it begins. ${getInheritedIraAccounts().map(inheritedIraDistributionNote).join(' ')} This run tracks all entered pensions separately, including taxable and tax-free amounts, pension-specific COLA, pension start timing, partial-year proration, survivor continuation, taxable Social Security calculated separately from user-entered non-SS taxable income, and an alimony or other deduction of ${fmt2(num('alimonyDeduction'))} through age ${Math.floor(num('alimonyEndAge')||72)}. Tax brackets, IRMAA brackets, the standard deduction, and the entered 65+ deduction of ${fmt2(num('seniorDeduction'))} per eligible person are all indexed upward by ${num('taxInflation').toFixed(1)}% annually. Each spouse's IRA balance, birth-year RMD age, and annual required distribution are modeled separately; one spouse reaching RMD age does not trigger an RMD from the other spouse's IRA. Clients born in 1960 or later use age 75. When income exceeds the entered retirement income goal, the excess is reinvested into a brokerage account. Brokerage growth is modeled as unrealized appreciation: it remains invested, compounds the account value, and is excluded from gross income, taxable income, taxes, and IRMAA. Lower Medicare thresholds are projected after 2027 using the tax inflation setting, and IRMAA surcharges use the entered pre-projection MAGI for Years 1 and 2, then use the proper projected MAGI from two calendar years earlier beginning in Year 3. The run starts with a premium of ${fmt2(after.premium)} and a one-time upfront bonus of ${Number(after.bonusPct || 0).toFixed(1)}% (${fmt2(after.bonus)}), which creates a beginning value of ${fmt2(after.beginning)}. If Additional Account Funds are entered as Roth, each Roth account is modeled on the Before side at its entered value and own growth rate without bonus, and on the Strategy side with its own bonus percentage and growth rate. The year-by-year pages show Additional Account Assets separately for transparency, while the comparison page separates Roth assets under Tax-Free Estate and municipal bonds under Tax-Exempt Municipal Bond Estate. The Before year-by-year report now separates taxable existing annuity rider income from pension income, so clients can see the taxable FIA/rider income being replaced. The Milestone Summary now breaks Total Tax-Free Assets into Existing Roth Component plus Converted Roth Component so the total can be verified without double-counting. ${rothGrowthAssumptionText(after)} The displayed ${feeLabel()} is applied for the first 10 years only. Additional Roth conversions are added across the entered ${after.yearsToComplete}-year planning window beginning in Year ${Math.max(1,Math.floor(num('startYear')||1))}. Conversion completion mode is ${conversionCompletionModeLabel()}. ${forceConversionCompletionActive() ? 'Forced Completion Mode converts the remaining eligible IRA balance evenly over the remaining selected window and overrides bracket, IRMAA, and UHNW annual caps so the conversion targets completion by the selected year.' : 'Each active conversion year is capped by the selected During Conversion Target Bracket after applying inflation-adjusted bracket ceilings, the standard deduction, and the entered additional 65+ deduction, while still trying to stay on schedule. If IRMAA-aware optimization is enabled, the conversion cap is further limited by the selected IRMAA rule and the conversion may stretch longer instead of forcing income into an IRMAA surcharge year.'} The After Conversion Target Bracket is shown separately to illustrate the intended post-conversion tax environment once the conversion window is complete. The IRA is reduced by the gross conversion before year-end growth, and the Roth receives only the gross conversion or net conversion depending on the tax payment source. Pension income follows each pension's assigned owner and survivor continuation rule if a death event is entered. UHNW Optimization Mode, when enabled or automatically detected, separates IRA tax exposure from non-qualified/outside assets that may receive a basis step-up, and flags conversions that increase taxes, IRMAA, or reduce step-up-adjusted legacy value. ${after.applySpousal ? `Client 2 spousal Social Security modeling is enabled, so once Client 1 reaches age ${after.hFRAAge.toFixed(1)}, Client 2 is modeled at their own reduced annual benefit plus a reduced spousal excess equal to ((50% of Client 1 PIA minus Client 2 PIA) × ${(after.spousalFactor*100).toFixed(0)}%). ` : ''}If a death event is entered, the survivor shifts from married filing jointly to single and retains the higher Social Security benefit.`, 520);
   doc.setFontSize(11); doc.text(transparencyText,40,84);
   addPdfFooter(doc,6);
   }
@@ -6004,7 +6043,8 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
       detailNoteY += noteHeight;
       doc.setFont(undefined,'normal');
     };
-    if(mode==='after'&&after.gift)writeDetailNote('Gross own RMD includes charitable transfers. Only the amount after QCD contributes to taxable cash before tax funding. See the charitable giving schedule for the donor breakdown.');
+    if(details.some(r=>r.missing82))writeDetailNote(notice82(after));
+    if(mode==='after'&&after.gift)writeDetailNote('QCD shows the full gift. Only the portion satisfying the donor RMD reduces required taxable cash. Additional gifts do not offset conversions. See the charitable giving schedule for the donor breakdown.');
     if(mode==='after'&&document.getElementById('gapPriority80').value!=='legacy')writeDetailNote('Income Gap Funding Priority - '+document.getElementById('gapPriority80').selectedOptions[0].text+'. '+document.getElementById('help80').textContent.split('Primary NQ')[0].replaceAll('→','then'));
     if(details.some(r=>r.nqGapWithdrawal>0||r.plannedNqWithdrawal>0))writeDetailNote('NQ cash = scheduled sales plus gap funding. Basis returned and taxable proceeds are components of those sales. Treatment: '+document.getElementById('nqTaxTreatment').selectedOptions[0].text+'. Long-term gains use pooled basis and preferential federal rates with qualified dividends. No capital losses, NIIT or state tax modeled.');
     if(details.some(r=>Number(r.stepUpEligibleBrokerage||0)>0)) writeDetailNote('* Roth + Brokerage Estate combines projected Roth assets with eligible NQ brokerage assets and reinvested brokerage cash, assuming a full basis adjustment at death at the planning horizon. Brokerage values overlap the separate NQ / Cash Assets column and must not be added again. This is a federal income-tax legacy illustration, not an estate-tax exemption; future earnings remain taxable. NQ annuity earnings and accounts marked taxable legacy are excluded. Confirm ownership and basis-adjustment eligibility.');
@@ -6013,7 +6053,7 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
     if(projectionStartYear() !== PROJECTION_BASE_TAX_YEAR) writeDetailNote(`Year 1 is calendar year ${projectionStartYear()}. The model indexes federal tax and Medicare IRMAA thresholds from its ${PROJECTION_BASE_TAX_YEAR} tables using the entered inflation assumption.`);
     if(mode==='after' && linkedConvertedRothAnnuityEnabled()) writeDetailNote(rothAnnuityFundingAssumptionText());
     if(mode==='after' && after.rothAnnuityFundingMissingAtStart) writeDetailNote('Funding check: Roth annuity payments start before a converted Roth balance is available. Verify account funding and income start years.',[185,28,28],true);
-    writeDetailNote('Gross Taxable Income shows taxable income sources before deductions. Federal Taxable After Deductions subtracts the modeled standard, age-65+, and other entered deductions and is the amount used to identify the marginal federal bracket.', [11,58,111], true);
+    writeDetailNote('Gross Taxable Income shows taxable income sources before deductions. Federal Taxable After Deductions subtracts the modeled standard, age-65+, and other entered deductions.', [11,58,111], true);
     if(document.getElementById('includeBrokerageDetailColumns')?.checked && mode==='before' && details.some(r => Number(r.excessRmdReinvested || 0) > 0)){
       writeDetailNote('Surplus Income Reinvestment: only modeled cash income above the entered income goal is reinvested into brokerage. This can include annuity, Social Security, and withdrawal income; it is not an additional RMD distribution. Brokerage growth remains invested.', [146,64,14], true);
     }
@@ -6057,7 +6097,7 @@ function generatePDF(){if(is79()){if(run79())window.print();return;}
   detailPages(hasRothConversion ? 'Year-by-Year Current Situation (Before Conversion)' : 'Year-by-Year Current Situation', before.details, 'before');
   detailPages(hasRothConversion ? 'Year-by-Year Thesauros Strategy (After Conversion)' : 'Year-by-Year Thesauros Planning Group Strategy', after.details, 'after');
 
-  if(after.gift)pdf81(doc,after);
+  if(after.gift){pdf81(doc,after);pdf82(doc,after);}
   if(scenarioHasSurvivorEvent(before, after)){
   // Survivor comparison page
     const survivorPageNum = doc.getNumberOfPages()+1;
@@ -6309,9 +6349,19 @@ function applyPlannerClientCase(clientCase){
   setPensionRowsFromSave(clientCase.pensions);
   setBasicFieldValues({
     projectionStartYear: PROJECTION_BASE_TAX_YEAR, hBirthDate: '', wBirthDate: '',
-    qEnable:'off',qOwner:'husband',qReserve:'100000',qGrowth:'6',qStart:'75',qPercent:'100',qLimit:'111000',
+    qMode82:'rmd',qFixed82:10000,qFunds82:'reserve',qConfirm82:'no',exempt82:0,
+    irmaaMagiTwoYearsPrior:'',irmaaMagiPriorYear:'',
+    qEnable:'off',qOwner:'husband',qReserve:'100000',qGrowth:'6',qStart:'70.5',qPercent:'100',qLimit:'111000',
     gapPriority80:'legacy',gapOrder80:'nir',extraBasis80:'0',primaryReserve80:'0',
+    showEffective83:!!clientCase.values.includeTaxRatesOnComparison,
+    showMarginal83:!!clientCase.values.includeTaxRatesOnComparison,
     ...clientCase.values,
+    ...(!('qMode82' in clientCase.values)?{
+      irmaaMagiTwoYearsPrior:Number(clientCase.values.irmaaMagiTwoYearsPrior)||'',
+      irmaaMagiPriorYear:Number(clientCase.values.irmaaMagiPriorYear)||'',
+      qLimit:Number(clientCase.values.qLimit)===111000?'':(clientCase.values.qLimit??''),
+      qMode82:Number(clientCase.values.qPercent??100)===100?'rmd':'partial'
+    }:{}),
     includeBrokerageEstateOnComparison: clientCase.values.includeBrokerageEstateOnComparison ?? false,
     incomeGoalAgeOwner: clientCase.values.incomeGoalAgeOwner || 'husband',
     bsExtraBucketsJson: clientCase.values.bsExtraBucketsJson || '[]',
